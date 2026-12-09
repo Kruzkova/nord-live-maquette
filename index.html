@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Nord Live — Maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --bg:#03070a; --bg2:#07110f; --panel:#081614; --panel2:#0b1d1a;
+  --line:rgba(0,255,180,.18); --line2:rgba(0,255,180,.35);
+  --green:#00ffb2; --green2:#00d49a; --cyan:#00e5ff;
+  --amber:#ffb547; --red:#ff3b5c; --magenta:#d27bff; --blue:#5aa8ff; --lime:#b6ff3d;
+  --text:#d8fff0; --muted:#6f9c8c; --dim:#3f6b5c;
+  --mono:'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'Rajdhani',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:radial-gradient(ellipse at 50% 30%,#071a16 0%,#02060a 60%,#010305 100%);
+  color:var(--text);font-family:var(--sans);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;gap:40px;
+  background-image:linear-gradient(rgba(0,255,180,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,180,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 30%,#071a16 0%,#02060a 60%,#010305 100%);
+  background-size:40px 40px,40px 40px,100% 100%;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+.mono{font-family:var(--mono)}
+
+/* ---- page side panel (desktop only) ---- */
+.side{width:300px;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.7}
+.side h1{font-family:var(--sans);font-size:34px;letter-spacing:4px;color:var(--green);margin:0 0 4px;text-shadow:0 0 18px rgba(0,255,178,.5)}
+.side h1 span{color:var(--text)}
+.side .tag{color:var(--cyan);letter-spacing:2px;font-size:11px}
+.side ul{padding-left:16px;margin:14px 0}
+.side li{margin:3px 0}
+.side .k{color:var(--green)}
+@media (max-width:820px){.side{display:none}}
+
+/* ---- phone frame ---- */
+.device{position:relative;width:414px;height:868px;border-radius:60px;padding:12px;flex:none;
+  background:linear-gradient(145deg,#1a2a27,#050a09 40%,#0c1614 70%,#1d2e2a);
+  box-shadow:0 0 0 2px #0a1412,0 0 0 3px rgba(0,255,178,.25),0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(0,255,178,.08)}
+.screen{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;background:var(--bg);
+  box-shadow:inset 0 0 0 2px #000}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:32px;background:#000;border-radius:20px;z-index:60}
+.statusbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;display:flex;justify-content:space-between;align-items:center;padding:14px 30px 0;font-family:var(--mono);font-size:14px;color:var(--text);pointer-events:none}
+.statusbar .r{display:flex;gap:6px;align-items:center}
+.statusbar svg{display:block}
+
+/* ---- example banner ---- */
+.exbanner{position:absolute;top:50px;left:0;right:0;height:20px;z-index:54;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#1a1200;background:repeating-linear-gradient(135deg,#ffb547 0 10px,#e8a23a 10px 20px)}
+.exbanner::before,.exbanner::after{content:"▲";font-size:8px}
+
+/* scanlines + grid overlay on whole screen */
+.fx{position:absolute;inset:0;z-index:50;pointer-events:none;border-radius:48px;overflow:hidden}
+.fx .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);opacity:.55}
+.fx .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
+.fx .sweep{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,255,178,.05),transparent);animation:vsweep 9s linear infinite}
+@keyframes vsweep{from{top:-120px}to{top:100%}}
+
+/* ---- screens ---- */
+.views{position:absolute;top:70px;left:0;right:0;bottom:0;z-index:1}
+.view{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.view.active{display:flex;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:96px}
+.scroll::-webkit-scrollbar{display:none}
+
+/* HUD corner brackets */
+.brackets::before,.brackets::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--green);pointer-events:none}
+.brackets::before{top:0;left:0;border-right:none;border-bottom:none}
+.brackets::after{bottom:0;right:0;border-left:none;border-top:none}
+
+/* ---- header ---- */
+.hdr{padding:12px 18px 8px;position:relative}
+.hdr .top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:36px;height:36px;border:1.5px solid var(--green);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 12px rgba(0,255,178,.35),inset 0 0 10px rgba(0,255,178,.2)}
+.logo .mark::before,.logo .mark::after{content:"";position:absolute;background:var(--green);opacity:.6}
+.logo .mark::before{left:-5px;right:-5px;height:1px}
+.logo .mark::after{top:-5px;bottom:-5px;width:1px}
+.logo .mark b{font-family:var(--mono);color:var(--green);font-weight:400;font-size:13px}
+.logo h2{margin:0;font-size:26px;letter-spacing:3px;font-weight:700;line-height:1}
+.logo h2 span{color:var(--green);text-shadow:0 0 12px rgba(0,255,178,.6)}
+.logo .sub{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.live{display:flex;align-items:center;gap:5px;border:1px solid var(--red);color:#ff6b82;padding:4px 7px;flex:none;white-space:nowrap;border-radius:3px;font-family:var(--mono);font-size:11px;letter-spacing:2px;background:rgba(255,59,92,.08);box-shadow:0 0 10px rgba(255,59,92,.2)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,92,.8)}70%{box-shadow:0 0 0 8px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+
+.telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;font-family:var(--mono);font-size:10px}
+.telemetry div{border:1px solid var(--line);background:rgba(0,255,178,.03);padding:5px 8px;position:relative}
+.telemetry small{display:block;color:var(--dim);letter-spacing:1.5px;font-size:8.5px}
+.telemetry b{color:var(--cyan);font-weight:400;font-size:11.5px}
+
+/* chips */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 18px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:5px 10px;border:1px solid var(--line);color:var(--muted);background:rgba(0,255,178,.03);border-radius:2px;text-transform:uppercase;transition:.2s}
+.chip.on{color:#001a12;background:var(--green);border-color:var(--green);box-shadow:0 0 12px rgba(0,255,178,.45)}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;padding:4px 18px 8px;font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--muted)}
+.section-title b{color:var(--green);font-weight:400}
+
+/* feed */
+.feed{padding:0 14px}
+.card{position:relative;display:flex;gap:12px;padding:12px 12px 11px 14px;margin-bottom:9px;background:linear-gradient(90deg,rgba(0,255,178,.06),rgba(0,255,178,.015) 60%,transparent),var(--panel);
+  border:1px solid var(--line);border-radius:3px;text-align:left;width:100%;transition:border-color .2s}
+.card:active{border-color:var(--green)}
+.card .bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.card .ico{flex:none;width:38px;height:38px;border:1px solid var(--c);color:var(--c);display:grid;place-items:center;font-size:18px;background:rgba(0,0,0,.3);position:relative}
+.card .body{flex:1;min-width:0}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:1px;margin-bottom:3px}
+.card .cat{color:var(--c);text-transform:uppercase}
+.card .time{color:var(--muted);white-space:nowrap}
+.card h3{margin:0 0 4px;font-size:16.5px;line-height:1.15;font-weight:600;letter-spacing:.2px}
+.card .foot{display:flex;gap:10px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.card .foot .city{color:var(--cyan)}
+.card.new{animation:slidein .6s cubic-bezier(.2,.8,.2,1)}
+.card.new::after{content:"NOUVEAU";position:absolute;top:-7px;right:10px;background:var(--green);color:#001a12;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;padding:1px 6px}
+@keyframes slidein{from{opacity:0;transform:translateY(-18px) scale(.97)}to{opacity:1;transform:none}}
+.prio{color:var(--red)}
+
+/* ---- tab bar ---- */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;z-index:45;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 10px 0;
+  background:linear-gradient(180deg,rgba(3,10,9,.85),#020606);border-top:1px solid var(--line2);backdrop-filter:blur(10px)}
+.tabbar::before{content:"";position:absolute;top:-1px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.7}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--dim);font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;padding-top:4px;position:relative;text-transform:uppercase}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tab.on{color:var(--green);text-shadow:0 0 8px rgba(0,255,178,.6)}
+.tab.on svg{filter:drop-shadow(0 0 5px rgba(0,255,178,.8))}
+.tab.on::before{content:"";position:absolute;top:-9px;width:28px;height:2px;background:var(--green);box-shadow:0 0 8px var(--green)}
+.tab .badge{position:absolute;top:0;right:24px;min-width:15px;height:15px;border-radius:8px;background:var(--red);color:#fff;font-size:9px;display:grid;place-items:center;padding:0 3px}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:rgba(216,255,240,.35);z-index:46}
+
+/* ---- MAP ---- */
+#view-carte{background:#020607}
+#map{position:absolute;inset:0;background:#03090b}
+.mapfallback{position:absolute;inset:0;display:none;background:radial-gradient(ellipse at 50% 45%,#06201b,#02080a 75%)}
+.mapfallback.on{display:block}
+.mapfallback svg{width:100%;height:100%}
+.leaflet-container{background:#03090b;font-family:var(--mono)}
+.tiles-base,.tiles-ref{filter:grayscale(1) brightness(.6) contrast(1.5) sepia(1) hue-rotate(50deg) saturate(3)}
+.leaflet-control-attribution{background:rgba(2,8,8,.7)!important;color:var(--muted)!important;font-size:8px!important;margin-bottom:126px!important;margin-right:4px!important}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-control-zoom{display:none}
+
+/* radar overlay */
+.radar{position:absolute;left:50%;top:43%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:420;
+  border:1px solid rgba(0,255,178,.28);box-shadow:inset 0 0 60px rgba(0,255,178,.05)}
+.radar .ring{position:absolute;border-radius:50%;border:1px dashed rgba(0,255,178,.18)}
+.radar .r1{inset:16%}.radar .r2{inset:33%}
+.radar .cross-h,.radar .cross-v{position:absolute;background:rgba(0,255,178,.18)}
+.radar .cross-h{left:0;right:0;top:50%;height:1px}.radar .cross-v{top:0;bottom:0;left:50%;width:1px}
+.radar .beam{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,255,178,.38),rgba(0,255,178,.08) 35deg,transparent 70deg,transparent 360deg);animation:spin 4.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar .ticks{position:absolute;inset:-1px;border-radius:50%;background:repeating-conic-gradient(rgba(0,255,178,.55) 0 .6deg,transparent .6deg 15deg);-webkit-mask:radial-gradient(circle,transparent 0 96%,#000 96%);mask:radial-gradient(circle,transparent 0 96%,#000 96%)}
+
+/* target pins */
+.tgt{position:relative;width:34px;height:34px}
+.tgt .ring{position:absolute;inset:6px;border:1.5px solid var(--c);border-radius:50%;box-shadow:0 0 8px var(--c),inset 0 0 6px var(--c)}
+.tgt .ring2{position:absolute;inset:0;border:1px solid var(--c);border-radius:50%;opacity:.5;animation:tgtpulse 2.2s ease-out infinite}
+@keyframes tgtpulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+.tgt .ch,.tgt .cv{position:absolute;background:var(--c)}
+.tgt .ch{left:0;right:0;top:50%;height:1px}.tgt .cv{top:0;bottom:0;left:50%;width:1px}
+.tgt .dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;background:var(--c);border-radius:50%}
+.tgt .lbl{position:absolute;left:30px;top:-4px;font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--c);white-space:nowrap;background:rgba(2,8,8,.7);padding:0 3px;border-left:1px solid var(--c)}
+.tgt.sel .ring{background:color-mix(in srgb,var(--c) 35%,transparent)}
+.leaflet-div-icon{background:none;border:none}
+
+/* map HUD panels */
+.hud{position:absolute;z-index:430;font-family:var(--mono);pointer-events:none}
+.hud-top{top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
+.hudbox{position:relative;background:rgba(2,10,9,.78);border:1px solid var(--line2);padding:6px 9px;font-size:10px;line-height:1.5;color:var(--muted);letter-spacing:1px;backdrop-filter:blur(4px)}
+.hudbox b{color:var(--green);font-weight:400}
+.hudbox .t{color:var(--text)}
+.hud-right{text-align:right}
+.blink{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hud-left{top:96px;left:12px;width:auto;transition:opacity .2s}
+#view-carte.sel .hud-left{opacity:0}
+.hud-legend .row{display:flex;align-items:center;gap:6px;font-size:9.5px}
+.hud-legend .row i{width:8px;height:8px;border:1.5px solid var(--c);border-radius:50%}
+.hud-bottombar{bottom:168px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:9.5px}
+.map-card{position:absolute;left:12px;right:12px;bottom:96px;z-index:1050;background:rgba(3,14,12,.94);border:1px solid var(--line2);padding:12px 14px;backdrop-filter:blur(6px);
+  transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.map-card.on{transform:none}
+.map-card .close{position:absolute;top:6px;right:10px;font-family:var(--mono);color:var(--muted);font-size:16px}
+.map-card .meta{display:flex;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted)}
+.map-card .meta .cat{color:var(--c)}
+.map-card h3{margin:4px 26px 6px 0;font-size:17px;line-height:1.15}
+.map-card .coords{font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:1px;margin-bottom:8px}
+.map-card .row{display:flex;justify-content:space-between;align-items:center}
+.btn{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;border:1px solid var(--green);color:var(--green);padding:6px 12px;text-transform:uppercase;background:rgba(0,255,178,.06)}
+.btn.fill{background:var(--green);color:#001a12}
+.threat{display:flex;gap:3px}
+.threat i{width:10px;height:5px;background:rgba(0,255,178,.15)}
+.threat i.on{background:var(--amber);box-shadow:0 0 4px var(--amber)}
+.threat.hi i.on{background:var(--red);box-shadow:0 0 4px var(--red)}
+
+/* ---- ALERTES ---- */
+.alert-hero{margin:4px 14px 12px;padding:12px 14px;border:1px solid rgba(255,181,71,.5);background:linear-gradient(90deg,rgba(255,181,71,.12),transparent);position:relative}
+.alert-hero .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--amber)}
+.alert-hero h3{margin:4px 0 4px;font-size:19px}
+.alert-hero p{margin:0;font-size:14px;color:#cfeee2}
+.vig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 14px 6px}
+.vig{border:1px solid var(--line);padding:8px 4px;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--muted);background:var(--panel)}
+.vig .dot{width:22px;height:22px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;font-size:12px}
+.vig b{display:block;font-weight:400;font-size:10.5px;color:var(--text);letter-spacing:1px}
+.v-green .dot{background:#1fbf5a}.v-yellow .dot{background:#ffd23d;color:#000}.v-orange .dot{background:#ff8a1f}.v-red .dot{background:#ff3b3b}
+
+.roads{margin:0 14px 6px;border:1px solid var(--line);background:var(--panel)}
+.road{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px dashed var(--line);font-size:14.5px}
+.road:last-child{border-bottom:none}
+.road .num{font-family:var(--mono);font-size:12px;min-width:38px;text-align:center;padding:2px 4px;border:1px solid var(--cyan);color:var(--cyan)}
+.road .name{flex:1;line-height:1.1}
+.road .name small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.5px}
+.st{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:2px 7px;border:1px solid currentColor}
+.st.ok{color:#2fe07a}.st.warn{color:var(--amber)}.st.bad{color:var(--red)}
+
+.tr{display:flex;gap:10px;margin:0 14px 8px;padding:10px 12px;border:1px solid var(--line);background:var(--panel)}
+.tr .op{flex:none;width:62px;height:30px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;border:1px solid var(--c);color:var(--c);letter-spacing:1px}
+.tr .txt{flex:1;font-size:14.5px;line-height:1.2}
+.tr .txt small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:2px;letter-spacing:.5px}
+
+.toggle-list{margin:0 14px 6px;border:1px solid var(--line);background:var(--panel)}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px dashed var(--line);font-size:15px}
+.trow:last-child{border-bottom:none}
+.trow small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.5px}
+.trow .l{display:flex;align-items:center;gap:10px}
+.trow .l i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--green));box-shadow:0 0 6px var(--c,var(--green))}
+.switch{width:44px;height:22px;border:1px solid var(--dim);position:relative;border-radius:2px;background:#03100c;flex:none;transition:.2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--dim);transition:.2s}
+.switch.on{border-color:var(--green);box-shadow:0 0 8px rgba(0,255,178,.35)}
+.switch.on::after{left:24px;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* ---- DETAIL ---- */
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;color:var(--green);display:flex;align-items:center;gap:6px}
+.dhead .id{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.dhero{margin:4px 14px 12px;height:170px;position:relative;border:1px solid var(--line2);overflow:hidden;background:
+  radial-gradient(ellipse at 60% 40%,rgba(0,255,178,.12),transparent 60%),
+  linear-gradient(rgba(0,255,178,.08) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(90deg,rgba(0,255,178,.08) 1px,transparent 1px) 0 0/22px 22px,#04100e}
+.dhero .r{position:absolute;width:230px;height:230px;left:60%;top:50%;margin:-115px;border:1px solid rgba(0,255,178,.35);border-radius:50%}
+.dhero .r2{position:absolute;width:130px;height:130px;left:60%;top:50%;margin:-65px;border:1px dashed rgba(0,255,178,.3);border-radius:50%}
+.dhero .beam{position:absolute;width:230px;height:230px;left:60%;top:50%;margin:-115px;border-radius:50%;background:conic-gradient(rgba(0,255,178,.4),transparent 60deg);animation:spin 4s linear infinite}
+.dhero .reticle{position:absolute;left:60%;top:50%;width:46px;height:46px;margin:-23px;border:1.5px solid var(--c);border-radius:50%;box-shadow:0 0 14px var(--c)}
+.dhero .reticle::before,.dhero .reticle::after{content:"";position:absolute;background:var(--c)}
+.dhero .reticle::before{left:-22px;right:-22px;top:50%;height:1px}.dhero .reticle::after{top:-22px;bottom:-22px;left:50%;width:1px}
+.dhero .cap{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:1px;line-height:1.5}
+.dhero .stamp{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--red);border:2px solid var(--red);padding:2px 8px;transform:rotate(-8deg);opacity:.85}
+.dbody{padding:0 16px}
+.dcat{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:var(--c);border:1px solid var(--c);padding:3px 8px;text-transform:uppercase}
+.dbody h1{font-size:24px;line-height:1.1;margin:10px 0 8px;font-weight:700}
+.dinfo{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.5px;margin-bottom:12px}
+.dinfo b{color:var(--cyan);font-weight:400}
+.dtext{font-size:16px;line-height:1.4;color:#cdeee1}
+.dtext p{margin:0 0 10px}
+.timeline{margin:6px 0 14px;border-left:1px solid var(--line2);padding-left:14px}
+.timeline div{position:relative;padding:4px 0;font-size:14.5px}
+.timeline div::before{content:"";position:absolute;left:-18.5px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.timeline small{font-family:var(--mono);color:var(--muted);font-size:10px;margin-right:8px}
+.srcbox{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);background:var(--panel);font-family:var(--mono);font-size:11px;margin-bottom:14px}
+.srcbox small{color:var(--dim);display:block;font-size:9px;letter-spacing:1.5px}
+.actions{display:flex;gap:8px;margin-bottom:14px}
+.actions .btn{flex:1;text-align:center;padding:10px 6px;display:flex;justify-content:center;align-items:center;gap:6px}
+
+/* ---- PROFIL ---- */
+.agent{margin:6px 14px 12px;padding:14px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(0,255,178,.08),transparent 70%),var(--panel);display:flex;gap:14px;align-items:center;position:relative}
+.avatar{width:64px;height:64px;border:1.5px solid var(--green);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 14px rgba(0,255,178,.3)}
+.avatar::before{content:"";position:absolute;inset:-6px;border:1px dashed rgba(0,255,178,.4);border-radius:50%;animation:spin 12s linear infinite}
+.avatar span{font-family:var(--mono);font-size:20px;color:var(--green)}
+.agent h3{margin:0;font-size:20px;letter-spacing:1px}
+.agent .id{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1.5px;line-height:1.6}
+.agent .id b{color:var(--cyan);font-weight:400}
+.agent .stamp{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--green);border:1px solid var(--green);padding:1px 6px}
+.citygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 14px 8px}
+.citybtn{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border:1px solid var(--line);background:var(--panel);font-size:15px;text-align:left;transition:.2s}
+.citybtn small{display:block;font-family:var(--mono);font-size:9px;color:#8fc4b0;letter-spacing:1px}
+.citybtn .star{font-size:16px;color:var(--dim)}
+.citybtn.on{border-color:var(--line2);background:rgba(0,255,178,.06)}
+.citybtn.on .star{color:var(--green);text-shadow:0 0 8px var(--green)}
+
+/* toast */
+.toast{pointer-events:none;position:absolute;left:50%;bottom:100px;transform:translate(-50%,20px);z-index:70;background:rgba(0,255,178,.12);border:1px solid var(--green);color:var(--green);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 14px;opacity:0;transition:.3s;white-space:nowrap;backdrop-filter:blur(6px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ===== intégration HUD (équipe frontend) ===== */
+#view-carte::before{content:"";position:absolute;inset:0;z-index:415;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,255,178,.06) 0 1px,transparent 1px 40px),
+             repeating-linear-gradient(90deg,rgba(0,255,178,.06) 0 1px,transparent 1px 40px)}
+.lock{position:absolute;z-index:432;width:62px;height:62px;margin:-31px 0 0 -31px;pointer-events:none;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .2s;transform:scale(2.4);opacity:0}
+.lock.on{transform:scale(1);opacity:1}
+.lock i{position:absolute;width:14px;height:14px;border:2px solid var(--green);filter:drop-shadow(0 0 4px var(--green))}
+.lock i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.lock i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.lock i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.lock i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.lock .tag{position:absolute;left:50%;transform:translateX(-50%);top:-20px;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:var(--green);white-space:nowrap;background:rgba(2,8,8,.75);padding:1px 4px}
+.tgt .dia{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 8px var(--c)}
+.tgt.hit .dia,.tgt.hit .ring{box-shadow:0 0 20px 5px var(--c)}
+.tgt.hit .ring{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.tgt.p1 .ring{box-shadow:0 0 0 5px rgba(255,59,92,.22),0 0 8px var(--c)}
+.tgt .p1tag{position:absolute;left:30px;top:8px;font-family:var(--mono);font-size:8px;letter-spacing:1px;color:#fff;background:var(--red);padding:0 3px;white-space:nowrap}
+.map-card{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));bottom:126px}
+.caret{display:inline-block;animation:blink .8s steps(2) infinite;color:var(--green)}
+.glitch{animation:glitch .25s steps(2) 1}
+@keyframes glitch{0%{text-shadow:2px 0 var(--red),-2px 0 var(--cyan);transform:translateX(1px)}50%{text-shadow:-2px 0 var(--red),2px 0 var(--cyan);transform:translateX(-1px)}100%{text-shadow:none;transform:none}}
+
+/* dossier drawer (3 crans) */
+.drawer{position:absolute;left:0;right:0;bottom:84px;z-index:1100;background:rgba(2,12,10,.95);border-top:1px solid var(--line2);
+  backdrop-filter:blur(8px);transition:height .35s cubic-bezier(.2,.8,.2,1);height:40px;overflow:hidden;display:flex;flex-direction:column}
+.drawer.mid{height:330px}
+.drawer.full{height:650px}
+.drawer .handle{flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;width:100%;font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:var(--green);position:relative}
+.drawer .grip{position:absolute;top:5px;left:50%;margin-left:-22px;width:44px;height:3px;border-radius:2px;background:rgba(0,255,178,.45)}
+.drawer .handle .r{color:var(--muted)}
+.drawer .list{flex:1;overflow-y:auto;padding:0 12px 16px;scrollbar-width:none}
+.drawer .list .card{margin-bottom:7px;padding:9px 10px 8px 12px}
+.drawer .list .card h3{font-size:15px}
+.drawer .list .card .ico{width:32px;height:32px;font-size:15px}
+
+/* recenter + discret buttons */
+.mapbtns{position:absolute;left:12px;bottom:150px;z-index:1040;display:flex;flex-direction:column;gap:8px}
+.mapbtns button{width:46px;height:46px;border:1px solid var(--line2);background:rgba(2,10,9,.82);color:var(--green);display:grid;place-items:center;font-family:var(--mono);font-size:8.5px;letter-spacing:1px;backdrop-filter:blur(4px)}
+.mapbtns button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.mapbtns button.on{background:var(--green);color:#001a12}
+
+/* offline state */
+.nosignal{position:absolute;top:92px;left:50%;transform:translateX(-50%);z-index:436;display:none;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-align:center;
+  color:var(--amber);border:1px solid var(--amber);background:rgba(20,12,0,.85);padding:6px 14px;line-height:1.5}
+.nosignal.on{display:block}
+.nosignal small{display:block;color:#e8c98a;font-size:9px;letter-spacing:1.5px}
+
+.discret #radar,.discret #view-carte::before,.discret .fx .scan,.discret .fx .sweep{display:none!important}
+
+/* boot */
+.boot{position:absolute;inset:0;z-index:80;background:#010504;display:none;flex-direction:column;justify-content:center;padding:0 40px;font-family:var(--mono);color:var(--green);font-size:13px;letter-spacing:1.5px;line-height:2}
+.boot.on{display:flex}
+.boot .bt{font-family:var(--sans);font-size:34px;letter-spacing:6px;font-weight:700;margin-bottom:14px;text-shadow:0 0 18px rgba(0,255,178,.6)}
+.boot .bt span{color:var(--text)}
+.boot .ln{opacity:0;animation:bootln .01s forwards}
+@keyframes bootln{to{opacity:1}}
+.boot .skip{position:absolute;bottom:40px;left:0;right:0;text-align:center;color:var(--dim);font-size:10px;letter-spacing:2px}
+.boot .bar{height:4px;border:1px solid var(--green);margin-top:14px;position:relative}
+.boot .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);animation:bootbar 1.4s linear forwards}
+@keyframes bootbar{to{width:100%}}
+
+@media (prefers-reduced-motion:reduce){
+  .radar .beam,.dhero .beam,.fx .sweep,.live i,.blink,.tgt .ring2,.lock,.caret,.avatar::before,.boot .bar i{animation:none!important}
+  .lock{transition:none}
+  .card.new,.view.active{animation:none}
+}
+
+.tgt .lbl{left:auto;right:auto;top:auto;border-left:none}
+.tgt .lbl.r{left:30px;top:-5px;border-left:1px solid var(--c)}
+.tgt .lbl.l{right:30px;top:-5px;border-right:1px solid var(--c)}
+.tgt .lbl.t{left:50%;transform:translateX(-50%);bottom:28px;border-bottom:1px solid var(--c)}
+.tgt .lbl.b{left:50%;transform:translateX(-50%);top:28px;border-top:1px solid var(--c)}
+.tgt .lbl.hide{display:none}
+.tgt .p1tag{left:auto;right:auto;top:auto}
+.tgt .p1tag{left:22px;top:22px}
+.tgt .p1tag.l{left:auto;right:22px}
+.tgt .p1tag.below{left:50%;right:auto;transform:translateX(-50%);top:30px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="tag">// MAQUETTE INTERACTIVE</div>
+  <h1>NORD<span> LIVE</span></h1>
+  <div>Unité de veille départementale — Nord (59)</div>
+  <ul>
+    <li><span class="k">01</span> Fil en direct — nouveaux éléments simulés</li>
+    <li><span class="k">02</span> Carte tactique — radar, cibles, fiche contact</li>
+    <li><span class="k">03</span> Alertes — vigilance, axes A1/A2/A22/A23/A25/A16, transports</li>
+    <li><span class="k">04</span> Détail d'un événement — toucher une carte du fil</li>
+    <li><span class="k">05</span> Profil — villes favorites, notifications</li>
+  </ul>
+  <div>Données d'exemple – maquette. Aucune information réelle.</div>
+</aside>
+
+<div class="device">
+<div class="screen" id="phone">
+
+  <div class="island"></div>
+  <div class="statusbar">
+    <span id="clock">09:12</span>
+    <span class="r">
+      <svg width="18" height="12" viewBox="0 0 18 12"><g fill="#d8fff0"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2.5" width="3" height="9.5"/><rect x="15" y="0" width="3" height="12" opacity=".4"/></g></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 10.5 1 4.2a10 10 0 0 1 14 0z" fill="none" stroke="#d8fff0" stroke-width="1.4"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#d8fff0" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#00ffb2"/><path d="M24 4v4a2 2 0 0 0 0-4z" fill="#d8fff0" opacity=".5"/></svg>
+    </span>
+  </div>
+  <div class="exbanner">DONNÉES D'EXEMPLE – MAQUETTE</div>
+
+  <div class="views">
+
+    <!-- ============ ACCUEIL ============ -->
+    <section class="view active" id="view-accueil" data-name="accueil">
+      <div class="hdr">
+        <div class="top">
+          <div class="logo">
+            <div class="mark"><b>NL</b></div>
+            <div>
+              <h2>NORD<span> LIVE</span></h2>
+              <div class="sub">SURVEILLANCE ACTIVE · DÉPARTEMENT 59</div>
+            </div>
+          </div>
+          <div class="live"><i></i>EN DIRECT</div>
+        </div>
+        <div class="telemetry">
+          <div><small>POSITION</small><b>50.629°N 3.057°E</b></div>
+          <div><small>SIGNAUX / 1H</small><b id="sigcount">27</b></div>
+          <div><small>DERNIÈRE MAJ</small><b id="lastupd">00:00:03</b></div>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="section-title"><span>▸ FLUX RÉGIONAL</span><span><b id="feedcount">0</b> ÉVÉNEMENTS</span></div>
+      <div class="scroll"><div class="feed" id="feed"></div></div>
+    </section>
+
+    <!-- ============ CARTE ============ -->
+    <section class="view" id="view-carte" data-name="carte">
+      <div id="map"></div>
+      <div class="mapfallback" id="mapfallback"></div>
+      <div class="radar" id="radar">
+        <div class="beam"></div><div class="ring r1"></div><div class="ring r2"></div>
+        <div class="cross-h"></div><div class="cross-v"></div><div class="ticks"></div>
+      </div>
+
+      <div class="hud hud-top">
+        <div class="hudbox brackets">
+          <div><b>◉ NORD LIVE</b></div>
+          <div>CARTE TACTIQUE · <span class="t">NORD (59)</span></div>
+          <div><span class="blink" style="color:var(--green)">●</span> SURVEILLANCE ACTIVE</div>
+        </div>
+        <div class="hudbox hud-right brackets">
+          <div>LAT <span class="t" id="hudlat">50.6292</span></div>
+          <div>LON <span class="t" id="hudlon">3.0573</span></div>
+          <div>ZOOM <span class="t" id="hudzoom">--</span> · CIBLES <span class="t" id="hudpins">0</span></div>
+        </div>
+      </div>
+
+      <div class="hud hud-left hud-legend">
+        <div class="hudbox" id="legend"></div>
+      </div>
+
+      <div class="lock" id="lock"><i></i><i></i><i></i><i></i><span class="tag">VERROUILLÉ</span></div>
+
+      <div class="nosignal" id="nosignal"><span class="blink">▲</span> AUCUN SIGNAL <span class="blink">▲</span><small>DERNIÈRE SYNCHRO <span id="synctime">09:12</span> · FOND SCHÉMATIQUE LOCAL</small></div>
+
+      <div class="mapbtns">
+        <button id="btnRecenter" aria-label="Recentrer la carte" title="Recentrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
+        <button id="btnDiscret" aria-label="Mode discret" title="Mode discret" style="line-height:1.1">MODE<br>DISCRET</button>
+      </div>
+
+      <div class="map-card" id="mapcard"></div>
+
+      <div class="drawer" id="drawer">
+        <button class="handle" id="drawerHandle"><span class="grip"></span><span>▤ DOSSIER // <b id="dcount">12</b> SIGNAUX</span><span class="r" id="drawerState">▲ OUVRIR</span></button>
+        <div class="list" id="drawerList"></div>
+      </div>
+    </section>
+
+    <!-- ============ ALERTES ============ -->
+    <section class="view" id="view-alertes" data-name="alertes">
+      <div class="hdr" style="padding-bottom:10px">
+        <div class="top">
+          <div class="logo">
+            <div class="mark"><b>!</b></div>
+            <div><h2>ALERT<span style="color:var(--amber);text-shadow:0 0 12px rgba(255,181,71,.5)">ES</span></h2>
+            <div class="sub">CENTRE DE VIGILANCE // NORD 59</div></div>
+          </div>
+          <div class="live" style="border-color:var(--amber);color:var(--amber)"><i style="background:var(--amber)"></i>3 ACTIVES</div>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="alert-hero brackets">
+          <div class="meta"><span>▲ VIGILANCE MÉTÉO · ORANGE</span><span>EXEMPLE</span></div>
+          <h3>Vent violent sur le littoral</h3>
+          <p>Rafales attendues sur le littoral du Nord, de Dunkerque à Bray-Dunes. Prudence sur le front de mer et dans le port.</p>
+        </div>
+
+        <div class="section-title"><span>▸ VIGILANCE PAR PHÉNOMÈNE</span></div>
+        <div class="vig-grid">
+          <div class="vig v-orange"><div class="dot">💨</div><b>VENT</b>ORANGE</div>
+          <div class="vig v-yellow"><div class="dot">🌧</div><b>PLUIE</b>JAUNE</div>
+          <div class="vig v-green"><div class="dot">🌊</div><b>VAGUES</b>VERT</div>
+          <div class="vig v-green"><div class="dot">❄</div><b>NEIGE</b>VERT</div>
+        </div>
+
+        <div class="section-title"><span>▸ TRAFIC AUTOROUTIER</span><span>TEMPS RÉEL SIMULÉ</span></div>
+        <div class="roads">
+          <div class="road"><span class="num">A1</span><span class="name">Lille ↔ Paris<small>Ralentissement secteur Seclin · +12 min</small></span><span class="st warn">RALENTI</span></div>
+          <div class="road"><span class="num">A25</span><span class="name">Lille ↔ Dunkerque<small>Circulation fluide</small></span><span class="st ok">FLUIDE</span></div>
+          <div class="road"><span class="num">A16</span><span class="name">Dunkerque ↔ frontière belge<small>Accident signalé près de Grande-Synthe · 1 voie neutralisée</small></span><span class="st bad">PERTURBÉ</span></div>
+          <div class="road"><span class="num">A2</span><span class="name">Combles ↔ Valenciennes ↔ Belgique<small>Travaux de nuit près de Valenciennes</small></span><span class="st warn">TRAVAUX</span></div>
+          <div class="road"><span class="num">A22</span><span class="name">Lille ↔ Neuville-en-Ferrain ↔ Belgique<small>Circulation fluide</small></span><span class="st ok">FLUIDE</span></div>
+          <div class="road"><span class="num">A23</span><span class="name">Lille ↔ Valenciennes<small>Ralentissement secteur Orchies · +8 min</small></span><span class="st warn">RALENTI</span></div>
+        </div>
+
+        <div class="section-title"><span>▸ PERTURBATIONS TRANSPORTS</span></div>
+        <div class="tr" style="--c:var(--blue)"><div class="op">TER</div><div class="txt">Ligne Lille ↔ Dunkerque : retards de 10 à 15 min<small>TRAFIC · EXEMPLE · IL Y A 8 MIN</small></div></div>
+        <div class="tr" style="--c:var(--magenta)"><div class="op">ILÉVIA</div><div class="txt">Métro ligne 2 : interruption Porte des Postes ↔ CH Dron<small>TRAVAUX · EXEMPLE · IL Y A 21 MIN</small></div></div>
+        <div class="tr" style="--c:var(--cyan)"><div class="op">VLILLE</div><div class="txt">Stations V'Lille indisponibles secteur Lille-Centre (maintenance)<small>VÉLOS · EXEMPLE · IL Y A 34 MIN</small></div></div>
+
+        <div class="section-title"><span>▸ NOTIFICATIONS PAR CATÉGORIE</span></div>
+        <div class="toggle-list" data-group="cat"></div>
+
+        <div class="section-title"><span>▸ NOTIFICATIONS PAR VILLE</span></div>
+        <div class="toggle-list" data-group="city"></div>
+      </div>
+    </section>
+
+    <!-- ============ DÉTAIL ============ -->
+    <section class="view" id="view-detail" data-name="detail">
+      <div class="dhead">
+        <button class="back" id="back">◀ RETOUR</button>
+        <span class="id" id="detailid">DOSSIER #NL-0000</span>
+      </div>
+      <div class="scroll" id="detailbody"></div>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="view" id="view-profil" data-name="profil">
+      <div class="hdr" style="padding-bottom:6px">
+        <div class="top">
+          <div class="logo">
+            <div class="mark"><b>ID</b></div>
+            <div><h2>PRO<span>FIL</span></h2><div class="sub">PARAMÈTRES DE L'OPÉRATEUR</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="agent brackets">
+          <div class="stamp">HABILITÉ</div>
+          <div class="avatar"><span>KK</span></div>
+          <div>
+            <h3>Agent Kruz K.</h3>
+            <div class="id">INDICATIF : <b>NL-KRZ-59</b><br>NIVEAU : <b>OBSERVATEUR RÉGIONAL</b><br>STATUT : <b style="color:var(--green)">● CONNECTÉ</b></div>
+          </div>
+        </div>
+
+        <div class="section-title"><span>▸ VILLES FAVORITES</span><span><b id="favcount">0</b> SÉLECTIONNÉES</span></div>
+        <div class="citygrid" id="citygrid"></div>
+
+        <div class="section-title"><span>▸ PRÉFÉRENCES DE NOTIFICATION</span></div>
+        <div class="toggle-list" data-group="pref"></div>
+
+        <div class="section-title"><span>▸ AFFICHAGE TACTIQUE</span></div>
+        <div class="toggle-list" data-group="fx"></div>
+
+        <div class="section-title" style="justify-content:center;padding-top:14px"><span>NORD LIVE v0.1 · MAQUETTE · DONNÉES D'EXEMPLE</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- tab bar -->
+  <nav class="tabbar">
+    <button class="tab on" data-go="accueil"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>Accueil</button>
+    <button class="tab" data-go="carte"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Carte</button>
+    <button class="tab" data-go="alertes"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg><span class="badge">3</span>Alertes</button>
+    <button class="tab" data-go="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>Profil</button>
+  </nav>
+  <div class="home-ind"></div>
+
+  <div class="toast" id="toast"></div>
+  <div class="boot" id="boot">
+    <div class="bt">NORD<span> LIVE</span></div>
+    <div class="ln" style="animation-delay:.1s">&gt; CONNEXION SÉCURISÉE…</div>
+    <div class="ln" style="animation-delay:.35s">&gt; CHIFFREMENT ………… <span style="color:var(--cyan)">OK</span></div>
+    <div class="ln" style="animation-delay:.6s">&gt; SATELLITES ………… <span style="color:var(--cyan)">4/4</span></div>
+    <div class="ln" style="animation-delay:.85s">&gt; DÉPARTEMENT 59 ……… <span style="color:var(--cyan)">VERROUILLÉ</span></div>
+    <div class="bar"><i></i></div>
+    <div class="skip">TOUCHER POUR PASSER · DONNÉES D'EXEMPLE</div>
+  </div>
+  <div class="fx" id="fx"><div class="scan"></div><div class="vig"></div><div class="sweep"></div></div>
+</div>
+</div>
+
+<script>
+/* ===================== DATA (FICTIONAL EXAMPLE) ===================== */
+const CATS = {
+  trafic:     {label:'Trafic',            ico:'🚗', c:'#ffb547'},
+  meteo:      {label:'Météo',             ico:'🌧️', c:'#00e5ff'},
+  faits:      {label:'Faits divers',      ico:'🚨', c:'#ff3b5c'},
+  sorties:    {label:'Événements',        ico:'🎭', c:'#d27bff'},
+  transports: {label:'Transports',        ico:'🚆', c:'#5aa8ff'},
+  sport:      {label:'Sport',             ico:'⚽', c:'#b6ff3d'},
+  officiel:   {label:'Alertes officielles',ico:'⚠️', c:'#ff7a1a'},
+};
+const CITIES = [
+  {n:'Lille',              d:'59', lat:50.6292, lon:3.0573},
+  {n:'Roubaix',            d:'59', lat:50.6927, lon:3.1746},
+  {n:'Tourcoing',          d:'59', lat:50.7239, lon:3.1612},
+  {n:'Villeneuve-d\'Ascq',  d:'59', lat:50.6233, lon:3.1443},
+  {n:'Valenciennes',       d:'59', lat:50.3571, lon:3.5183},
+  {n:'Dunkerque',          d:'59', lat:51.0344, lon:2.3768},
+  {n:'Douai',              d:'59', lat:50.3708, lon:3.0800},
+  {n:'Cambrai',            d:'59', lat:50.1757, lon:3.2355},
+  {n:'Maubeuge',           d:'59', lat:50.2775, lon:3.9734},
+  {n:'Armentières',        d:'59', lat:50.6881, lon:2.8811},
+  {n:'Hazebrouck',         d:'59', lat:50.7250, lon:2.5372},
+  {n:'Bailleul',           d:'59', lat:50.7358, lon:2.7350},
+  {n:'Avesnes-sur-Helpe',  d:'59', lat:50.1233, lon:3.9272},
+  {n:'Le Cateau-Cambrésis', short:'LE CATEAU', d:'59', lat:50.1053, lon:3.5447},
+];
+
+let EVENTS = [
+  {id:1, cat:'trafic', city:'Lille', min:2, title:'Bouchon sur le périphérique sud, sortie Porte de Valenciennes',
+   desc:"Un ralentissement important est signalé sur le périphérique sud de Lille, dans le sens Porte de Valenciennes → Porte de Douai. Les temps de parcours sont estimés à +15 minutes.",
+   where:'Périphérique sud, Lille (59)', src:'Utilisateur', threat:2,
+   tl:[['Il y a 2 min','Ralentissement confirmé par plusieurs signalements'],['Il y a 6 min','Premier signalement utilisateur']]},
+  {id:2, cat:'meteo', city:'Dunkerque', min:5, title:'Rafales de vent sur le littoral du Nord, vigilance orange',
+   desc:"Des rafales soutenues sont attendues sur le littoral du Nord, de Dunkerque à Bray-Dunes. Il est conseillé d'éviter les promenades en bord de mer et de sécuriser les objets légers.",
+   where:'Littoral, Dunkerque (59)', src:'Préfecture (exemple)', threat:3,
+   tl:[['Il y a 5 min','Bulletin de vigilance mis à jour'],['Il y a 1 h','Passage en vigilance orange']]},
+  {id:3, cat:'transports', city:'Dunkerque', min:8, title:'TER Lille – Dunkerque : retards de 10 à 15 minutes',
+   desc:"Plusieurs trains de la ligne Lille ↔ Dunkerque circulent avec un retard compris entre 10 et 15 minutes suite à un incident technique en gare.",
+   where:'Gare de Dunkerque (59)', src:'Opérateur transport (exemple)', threat:2,
+   tl:[['Il y a 8 min','Retards annoncés'],['Il y a 20 min','Incident technique signalé']]},
+  {id:4, cat:'sport', city:'Villeneuve-d\'Ascq', min:12, title:'LOSC : affluence attendue autour du stade Pierre-Mauroy avant le coup d\'envoi',
+   desc:"Forte affluence attendue aux abords du stade Pierre-Mauroy avant la rencontre de ce soir. Des aménagements de circulation et un renfort des transports sont prévus.",
+   where:'Stade Pierre-Mauroy, Villeneuve-d\'Ascq (59)', src:'Utilisateur', threat:1,
+   tl:[['Il y a 12 min','Ouverture des portes']]},
+  {id:5, cat:'sorties', city:'Lille', min:18, title:'Marché de créateurs ce soir sur la Grand-Place',
+   desc:"Un marché de créateurs locaux s'installe sur la Grand-Place de Lille de 17h à 22h : artisans, food-trucks et animations musicales.",
+   where:'Grand-Place, Lille (59)', src:'Organisateur (exemple)', threat:1,
+   tl:[['Il y a 18 min','Installation des stands']]},
+  {id:6, cat:'officiel', city:'Maubeuge', min:24, title:'Coupure d\'eau programmée dans le centre-ville',
+   desc:"Une coupure d'eau est programmée dans le centre-ville de Maubeuge entre 22h et 5h pour des travaux sur le réseau.",
+   where:'Centre-ville, Maubeuge (59)', src:'Mairie (exemple)', threat:2,
+   tl:[['Il y a 24 min','Information publiée']]},
+  {id:7, cat:'faits', city:'Valenciennes', min:31, title:'Intervention des secours près de la gare, circulation déviée',
+   desc:"Les secours interviennent à proximité de la gare de Valenciennes. La circulation est déviée dans les rues adjacentes le temps de l'intervention.",
+   where:'Abords de la gare, Valenciennes (59)', src:'Utilisateur', threat:2,
+   tl:[['Il y a 31 min','Déviation mise en place']]},
+  {id:8, cat:'transports', city:'Dunkerque', min:36, title:'Port de Dunkerque : accès poids lourds ralenti (vent)',
+   desc:"En raison du vent, l'accès poids lourds au port de Dunkerque est ralenti. Des consignes de sécurité renforcées s'appliquent sur les terminaux.",
+   where:'Port de Dunkerque (59)', src:'Autorité portuaire (exemple)', threat:2,
+   tl:[['Il y a 36 min','Décalage annoncé']]},
+  {id:9, cat:'sport', city:'Lille', min:42, title:'LOSC : entraînement ouvert au public au domaine de Luchin',
+   desc:"Le LOSC ouvre une séance d'entraînement au public au domaine de Luchin. Accès libre dans la limite des places disponibles.",
+   where:'Domaine de Luchin, Camphin-en-Pévèle (59)', src:'Utilisateur', threat:1,
+   tl:[['Il y a 42 min','Annonce de la séance']]},
+  {id:10, cat:'trafic', city:'Cambrai', min:49, title:'Travaux de nuit sur l\'A2 près de Cambrai',
+   desc:"Des travaux de nuit sont programmés sur l'A2. Une voie sera neutralisée entre 21h et 6h, avec une vitesse limitée à 90 km/h.",
+   where:'A2, secteur Cambrai (59)', src:'Exploitant autoroutier (exemple)', threat:2,
+   tl:[['Il y a 49 min','Programmation confirmée']]},
+  {id:11, cat:'sorties', city:'Valenciennes', min:57, title:'Concert en plein air sur la place d\'Armes ce week-end',
+   desc:"Un concert en plein air est prévu samedi sur la place d'Armes de Valenciennes. Restauration sur place, accès gratuit.",
+   where:'Place d\'Armes, Valenciennes (59)', src:'Organisateur (exemple)', threat:1,
+   tl:[['Il y a 57 min','Programme dévoilé']]},
+  {id:12, cat:'meteo', city:'Roubaix', min:65, title:'Averses orageuses attendues en fin d\'après-midi',
+   desc:"Des averses localement orageuses sont attendues sur la métropole lilloise en fin d'après-midi. Prudence sur les routes.",
+   where:'Roubaix / Tourcoing (59)', src:'Utilisateur', threat:2,
+   tl:[['Il y a 1 h 05','Prévision mise à jour']]},
+];
+
+const INCOMING = [
+  {cat:'officiel', city:'Hazebrouck', title:'Exercice de sécurité civile : sirènes testées à midi',
+   desc:"Un exercice de sécurité civile est prévu : les sirènes seront testées brièvement à midi. Aucune action n'est requise de la part de la population.",
+   where:'Hazebrouck (59)', src:'Préfecture (exemple)', threat:1, tl:[['À l\'instant','Exercice annoncé']]},
+  {cat:'trafic', city:'Douai', title:'Ralentissement sur l\'A21 à hauteur de Douai',
+   desc:"Un ralentissement est signalé sur l'A21 à hauteur de Douai, suite à un véhicule en panne sur la bande d'arrêt d'urgence.",
+   where:'A21, Douai (59)', src:'Utilisateur', threat:2, tl:[['À l\'instant','Signalement reçu']]},
+  {cat:'transports', city:'Lille', title:'Ilévia métro ligne 2 : reprise progressive du trafic',
+   desc:"Le trafic reprend progressivement sur la ligne 2 du métro après une interruption technique. Fréquence réduite pendant 30 minutes.",
+   where:'Métro ligne 2, Lille (59)', src:'Opérateur transport (exemple)', threat:1, tl:[['À l\'instant','Reprise annoncée']]},
+  {cat:'sport', city:'Dunkerque', title:'USL Dunkerque : coup d\'envoi avancé à 20h45',
+   desc:"Le coup d'envoi de la rencontre de ce soir est avancé à 20h45. Les portes du stade ouvrent deux heures avant.",
+   where:'Stade Marcel-Tribut, Dunkerque (59)', src:'Utilisateur', threat:1, tl:[['À l\'instant','Horaire confirmé']]},
+];
+
+/* ===================== HELPERS ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const cityOf = n => CITIES.find(c => c.n === n) || CITIES[0];
+function ago(min){
+  if(min < 1) return "à l'instant";
+  if(min < 60) return `il y a ${Math.round(min)} min`;
+  const h = Math.floor(min/60), m = Math.round(min%60);
+  return `il y a ${h} h${m? ' '+String(m).padStart(2,'0'):''}`;
+}
+function fmtCoord(lat, lon){
+  return `${lat.toFixed(4)}°N ${lon.toFixed(4)}°E`;
+}
+let toastT;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ===================== NAVIGATION ===================== */
+let currentView = 'accueil', prevView = 'accueil';
+function go(name){
+  if(name !== 'detail') prevView = name;
+  currentView = name;
+  $$('.view').forEach(v => v.classList.toggle('active', v.dataset.name === name));
+  $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.go === name));
+  if(name === 'carte'){ initMap(); setTimeout(()=>{ if(map) map.invalidateSize(); }, 60); }
+}
+$$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.go)));
+$('#back').addEventListener('click', () => go(prevView === 'detail' ? 'accueil' : prevView));
+
+/* ===================== FEED ===================== */
+let filter = 'all';
+function renderChips(){
+  const el = $('#chips');
+  const items = [['all','Tout','#00ffb2'], ...Object.entries(CATS).map(([k,v])=>[k,v.label,v.c])];
+  el.innerHTML = items.map(([k,l,c]) => `<button class="chip ${filter===k?'on':''}" data-f="${k}"><i style="background:${filter===k?'#001a12':c}"></i>${l}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; renderChips(); renderFeed(); }));
+}
+function renderFeed(newId){
+  const list = EVENTS.filter(e => filter==='all' || e.cat === filter).sort((a,b)=>a.min-b.min);
+  $('#feed').innerHTML = list.map(e => {
+    const c = CATS[e.cat], ci = cityOf(e.city);
+    return `<button class="card ${e.id===newId?'new':''}" style="--c:${c.c}" data-id="${e.id}">
+      <span class="bar"></span>
+      <span class="ico">${c.ico}</span>
+      <span class="body">
+        <span class="meta"><span class="cat">${c.label}</span><span class="time">${ago(e.min)}</span></span>
+        <h3>${e.title}</h3>
+        <span class="foot"><span class="city">◉ ${e.city} (${ci.d})</span><span>SRC: ${e.src}</span></span>
+      </span></button>`;
+  }).join('');
+  $('#feedcount').textContent = String(list.length).padStart(2,'0');
+  $$('#feed .card').forEach(b => b.addEventListener('click', () => openDetail(+b.dataset.id)));
+}
+let nextId = 100;
+function pushIncoming(){
+  if(!INCOMING.length) return;
+  const n = INCOMING.shift();
+  const e = {...n, id: nextId++, min: 0};
+  EVENTS.unshift(e);
+  renderFeed(e.id);
+  renderDrawer();
+  glitch($('#view-accueil .logo h2'));
+  glitch($('#drawerHandle'));
+  $('#sigcount').textContent = String(27 + nextId - 100).padStart(2,'0');
+  refreshPins();
+}
+setInterval(pushIncoming, 7000);
+
+// time passing
+setInterval(() => {
+  EVENTS.forEach(e => e.min += 1/6);
+  renderFeed();
+}, 10000);
+let upd = 3;
+setInterval(() => { upd++; if(upd>59) upd=0; $('#lastupd').textContent = '00:00:'+String(upd).padStart(2,'0'); }, 1000);
+
+/* clock */
+function tickClock(){
+  const d = new Date();
+  $('#clock').textContent = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+tickClock(); setInterval(tickClock, 15000);
+
+/* ===================== DETAIL ===================== */
+function openDetail(id){
+  const e = EVENTS.find(x => x.id === id); if(!e) return;
+  const c = CATS[e.cat], ci = cityOf(e.city);
+  if(currentView !== 'detail') prevView = currentView;
+  $('#detailid').textContent = 'DOSSIER #NL-' + String(1000 + e.id);
+  $('#detailbody').innerHTML = `
+    <div class="dhero brackets" style="--c:${c.c}">
+      <div class="r"></div><div class="r2"></div><div class="beam"></div>
+      <div class="reticle"></div>
+      <div class="stamp">EXEMPLE</div>
+      <div class="cap">CIBLE : ${e.city.toUpperCase()} (${ci.d})<br>${fmtCoord(ci.lat, ci.lon)}<br>HORODATAGE : ${ago(e.min).toUpperCase()}</div>
+    </div>
+    <div class="dbody">
+      <span class="dcat" style="--c:${c.c}">${c.ico} ${c.label}</span>
+      <h1>${e.title}</h1>
+      <div class="dinfo"><span>◉ <b>${e.where}</b></span><span>◷ <b>${ago(e.min)}</b></span></div>
+      <div class="dtext"><p>${e.desc}</p></div>
+      <div class="section-title" style="padding-left:0"><span>▸ CHRONOLOGIE</span></div>
+      <div class="timeline">${e.tl.map(t=>`<div><small>${t[0]}</small>${t[1]}</div>`).join('')}</div>
+      <div class="srcbox"><div><small>SOURCE</small>${e.src}</div><div style="text-align:right"><small>FIABILITÉ</small><span style="color:var(--green)">NON VÉRIFIÉE · DÉMO</span></div></div>
+      <div class="actions">
+        <button class="btn fill" id="share">⇪ Partager</button>
+        <button class="btn" id="seemapon">⌖ Voir sur la carte</button>
+      </div>
+    </div>`;
+  $('#share').addEventListener('click', () => {
+    const txt = `Nord Live (maquette) – ${e.title}`;
+    if(navigator.share){ navigator.share({title:'Nord Live', text:txt}).catch(()=>{}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(txt).catch(()=>{}); }
+    toast('⇪ LIEN DE PARTAGE COPIÉ (DÉMO)');
+  });
+  $('#seemapon').addEventListener('click', () => { go('carte'); setTimeout(()=>selectPin(e.id), 150); });
+  go('detail');
+  $('#view-detail .scroll').scrollTop = 0;
+}
+
+/* ===================== MAP ===================== */
+let map = null, markers = {}, selectedId = null, mapReady = false;
+const LABEL_POS = {'Dunkerque':'t','Lille':'l','Roubaix':'r','Tourcoing':'t','Villeneuve-d\'Ascq':'r','Armentières':'l','Hazebrouck':'l','Bailleul':'t','Douai':'l','Cambrai':'b','Valenciennes':'t','Maubeuge':'r','Avesnes-sur-Helpe':'t','Le Cateau-Cambrésis':'b'};
+function labelText(e){ const c = cityOf(e.city); return (c.short || c.n).toUpperCase(); }
+function labelPos(e){
+  const same = EVENTS.filter(x => x.city === e.city);
+  if(same.indexOf(e) > 0) return 'hide';
+  return LABEL_POS[e.city] || 'r';
+}
+const REGION_BOUNDS = [[49.95, 2.04], [51.11, 4.26]];
+function targetIcon(e, sel){
+  const c = CATS[e.cat].c;
+  const lp = labelPos(e);
+  return L.divIcon({className:'', iconSize:[34,34], iconAnchor:[17,17], html:
+    `<div class="tgt ${sel?'sel':''} ${e.threat>=3?'p1':''}" data-id="${e.id}" style="--c:${c}"><div class="ring2"></div><div class="ring"></div><div class="ch"></div><div class="cv"></div><div class="dia"></div><div class="lbl ${lp}">${labelText(e)}</div>${e.threat>=3?`<div class="p1tag ${lp==='t'?'below':(lp==='l'?'l':'')}">P1</div>`:''}</div>`});
+}
+function jitter(e){
+  // spread pins that share a city
+  const same = EVENTS.filter(x => x.city === e.city);
+  const idx = same.indexOf(e);
+  const a = idx * 2.1;
+  return [cityOf(e.city).lat + (idx? Math.sin(a)*0.035 : 0), cityOf(e.city).lon + (idx? Math.cos(a)*0.05 : 0)];
+}
+function initMap(){
+  if(mapReady) return;
+  mapReady = true;
+  buildLegend();
+  if(typeof L === 'undefined'){ fallbackMap(); return; }
+  try{
+    map = L.map('map', {zoomControl:false, attributionControl:true, minZoom:6, maxZoom:13, zoomSnap:0.25}).fitBounds(REGION_BOUNDS, {paddingTopLeft:[10,90], paddingBottomRight:[10,170]});
+    let errors = 0, loaded = 0;
+    // CARTO Dark Matter renvoie désormais des tuiles « API KEY REQUIRED » : on utilise le fond sombre Esri,
+    // teinté vert par CSS, et on conserve l'attribution © OpenStreetMap © CARTO demandée.
+    const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    const tiles = L.tileLayer(ESRI + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom:16, className:'tiles-base',
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · fond : Esri'
+    }).addTo(map);
+    L.tileLayer(ESRI + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:16, className:'tiles-ref'}).addTo(map);
+    tiles.on('tileerror', () => { errors++; if(loaded === 0 && errors >= 3) fallbackMap(); });
+    tiles.on('tileload', () => { loaded++; });
+    setTimeout(() => { if(loaded === 0) fallbackMap(); }, 6000);
+    map.on('mousemove', ev => setHud(ev.latlng.lat, ev.latlng.lng));
+    const updZoom = () => { $('#hudzoom').textContent = map.getZoom().toFixed(1); };
+  updZoom();
+  map.on('zoomend', updZoom);
+  map.on('moveend zoomend', () => { const c = map.getCenter(); setHud(c.lat, c.lng); });
+    refreshPins();
+    addZones();
+  }catch(err){ fallbackMap(); }
+}
+function setHud(lat, lon){
+  $('#hudlat').textContent = lat.toFixed(4);
+  $('#hudlon').textContent = lon.toFixed(4);
+}
+function refreshPins(){
+  $('#hudpins').textContent = String(EVENTS.length).padStart(2,'0');
+  if(map){
+    Object.values(markers).forEach(m => map.removeLayer(m));
+    markers = {};
+    EVENTS.forEach(e => {
+      const m = L.marker(jitter(e), {icon: targetIcon(e, e.id===selectedId)}).addTo(map);
+      m.on('click', () => selectPin(e.id));
+      markers[e.id] = m;
+    });
+  }
+  if($('#mapfallback').classList.contains('on')) fallbackMap(true);
+}
+function buildLegend(){
+  $('#legend').innerHTML = Object.values(CATS).map(c => `<div class="row" style="--c:${c.c}"><i></i>${c.label.toUpperCase()}</div>`).join('');
+}
+function selectPin(id){
+  const e = EVENTS.find(x => x.id === id); if(!e) return;
+  selectedId = id;
+  const c = CATS[e.cat], ci = cityOf(e.city);
+  const card = $('#mapcard');
+  const thr = [1,2,3].map(i => `<i class="${i<=e.threat?'on':''}"></i>`).join('');
+  card.style.setProperty('--c', c.c);
+  card.innerHTML = `
+    <button class="close" id="mcclose">✕</button>
+    <div class="meta"><span class="cat" style="color:${c.c}">${c.ico} ${c.label.toUpperCase()}</span><span>${ago(e.min).toUpperCase()}</span><span>CIBLE #${String(1000+e.id)}</span></div>
+    <h3 id="mctitle" aria-label="${e.title}"></h3>
+    <div class="coords">⌖ ${e.city.toUpperCase()} (${ci.d}) · ${fmtCoord(ci.lat, ci.lon)}</div>
+    <div class="row">
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--muted)">NIVEAU <span class="threat ${e.threat>=3?'hi':''}">${thr}</span></div>
+      <button class="btn" id="mcopen">Ouvrir le dossier ▸</button>
+    </div>`;
+  card.classList.add('on');
+  typewrite($('#mctitle'), (e.threat>=3 ? 'PRIORITÉ 1 // ' : '') + e.title);
+  $('#view-carte').classList.add('sel');
+  $('#mcclose').addEventListener('click', () => { card.classList.remove('on'); selectedId = null; $('#lock').classList.remove('on'); $('#view-carte').classList.remove('sel'); refreshPins(); });
+  $('#mcopen').addEventListener('click', () => openDetail(e.id));
+  refreshPins();
+  setHud(ci.lat, ci.lon);
+  lockOn(e);
+}
+
+/* offline fallback: stylised SVG of the region */
+// Contour simplifié du département du Nord (59), source : france-geojson (découpage administratif)
+const OUTLINE = [
+  [2.068,51.007],[2.149,51.034],[2.193,51.039],[2.363,51.054],[2.563,51.055],[2.633,50.946],[2.609,50.896],[2.616,50.840],[2.722,50.801],[2.791,50.732],[2.890,50.703],[2.950,50.751],[3.084,50.773],[3.171,50.759],[3.236,50.713],[3.240,50.659],[3.277,50.589],[3.308,50.519],[3.417,50.503],[3.505,50.528],[3.542,50.495],[3.650,50.464],[3.673,50.392],[3.680,50.329],[3.721,50.311],[3.770,50.351],[3.872,50.338],[3.976,50.347],[4.054,50.339],[4.128,50.274],[4.177,50.284],[4.179,50.227],[4.151,50.159],[4.202,50.106],[4.173,50.047],[4.152,49.985],[4.005,49.996],[3.908,50.020],[3.802,50.045],[3.681,50.058],[3.620,50.028],[3.529,50.037],[3.393,50.031],[3.292,50.015],[3.196,50.017],[3.098,50.044],[3.112,50.098],[3.132,50.145],[3.158,50.184],[3.185,50.231],[3.124,50.266],[3.016,50.276],[3.069,50.321],[2.995,50.388],[3.063,50.426],[3.022,50.443],[3.005,50.495],[2.891,50.501],[2.802,50.535],[2.827,50.617],[2.782,50.665],[2.755,50.615],[2.674,50.626],[2.583,50.634],[2.520,50.637],[2.392,50.677],[2.351,50.728],[2.381,50.779],[2.255,50.788],[2.188,50.876],[2.116,50.982]
+];
+// Projection équirectangulaire corrigée (cos latitude) dans la zone visible du SVG (sous les HUD, au-dessus de la fiche)
+const FB = {W:390, H:774, lonMin:1.95, lonMax:4.35, latMin:49.93, latMax:51.15, box:{x:14, y:150, w:362, h:380}};
+FB.k = Math.cos(50.54 * Math.PI/180);
+FB.scale = Math.min(FB.box.w / ((FB.lonMax-FB.lonMin)*FB.k), FB.box.h / (FB.latMax-FB.latMin));
+FB.ox = FB.box.x + (FB.box.w - (FB.lonMax-FB.lonMin)*FB.k*FB.scale)/2;
+FB.oy = FB.box.y + (FB.box.h - (FB.latMax-FB.latMin)*FB.scale)/2;
+function fbX(lon){ return FB.ox + (lon - FB.lonMin)*FB.k*FB.scale; }
+function fbY(lat){ return FB.oy + (FB.latMax - lat)*FB.scale; }
+function fbLabel(e,c){
+  const lp = labelPos(e), t = labelText(e);
+  if(lp === 'hide') return '';
+  const pos = {r:[14,-5,'start'], l:[-14,-5,'end'], t:[0,-17,'middle'], b:[0,24,'middle']}[lp];
+  return `<text x="${pos[0]}" y="${pos[1]}" text-anchor="${pos[2]}" fill="${c}" font-size="8" font-family="monospace" paint-order="stroke" stroke="rgba(2,8,8,.85)" stroke-width="3">${t}</text>`;
+}
+function fallbackMap(){
+  $('#map').style.display = 'none';
+  $('#nosignal').classList.add('on');
+  $('#hudzoom').textContent = 'H-L';
+  $('#synctime').textContent = $('#clock').textContent;
+  const fb = $('#mapfallback'); fb.classList.add('on');
+  const W = FB.W, H = FB.H;
+  const px = fbX, py = fbY;
+  const path = OUTLINE.map((p,i)=>`${i?'L':'M'}${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join(' ') + 'Z';
+  let grid = '';
+  for(let lon=2.0; lon<=4.25; lon+=0.5) grid += `<line x1="${px(lon)}" y1="120" x2="${px(lon)}" y2="${H-160}" stroke="rgba(0,255,178,.08)"/><text x="${px(lon)+3}" y="${H-164}" fill="#3f6b5c" font-size="8" font-family="monospace">${lon.toFixed(1)}E</text>`;
+  for(let lat=50.0; lat<=51.0; lat+=0.25) grid += `<line x1="10" y1="${py(lat)}" x2="${W-10}" y2="${py(lat)}" stroke="rgba(0,255,178,.08)"/><text x="12" y="${py(lat)-3}" fill="#3f6b5c" font-size="8" font-family="monospace">${lat.toFixed(2)}N</text>`;
+  const pinned = new Set(EVENTS.map(e => e.city));
+  const CITY_LBL = {'Avesnes-sur-Helpe':[-5,4,'end'],'Hazebrouck':[-5,10,'end'],'Armentières':[-5,10,'end']};
+  const cities = CITIES.filter(c => !pinned.has(c.n)).map(c => { const [dx,dy,an] = CITY_LBL[c.n] || [5,10,'start'];
+    return `<g><circle cx="${px(c.lon)}" cy="${py(c.lat)}" r="1.6" fill="#6f9c8c"/><text x="${px(c.lon)+dx}" y="${py(c.lat)+dy}" text-anchor="${an}" fill="#5d8a79" font-size="8" font-family="monospace">${(c.short||c.n).toUpperCase()}</text></g>`; }).join('');
+  const pins = EVENTS.map(e => {
+    const [la, lo] = jitter(e); const x = px(lo), y = py(la); const c = CATS[e.cat].c;
+    return `<g class="fbpin" data-id="${e.id}" style="cursor:pointer" transform="translate(${x},${y})">
+      <circle r="16" fill="transparent"/><circle r="11" fill="none" stroke="${c}" stroke-opacity=".5"><animate attributeName="r" values="6;15" dur="2.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".7;0" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle r="7" fill="none" stroke="${c}" stroke-width="1.5"/><line x1="-13" x2="13" y1="0" y2="0" stroke="${c}"/><line y1="-13" y2="13" x1="0" x2="0" stroke="${c}"/>
+      <rect x="-3.5" y="-3.5" width="7" height="7" fill="${c}" transform="rotate(45)"/>${fbLabel(e,c)}</g>`;
+  }).join('');
+  fb.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(0,255,178,.10)" stroke-width="1"/></pattern></defs>
+    ${grid}
+    <path d="${path}" fill="rgba(0,255,178,.05)" stroke="#00ffb2" stroke-width="1.4" stroke-dasharray="6 3"/>
+    <path d="${path}" fill="url(#hatch)"/>
+    <text x="${px(2.55)}" y="${py(51.12)}" fill="#3f6b5c" font-size="10" font-family="monospace" letter-spacing="3">MER DU NORD</text>
+    <text x="${px(3.55)}" y="${py(50.95)}" fill="#3f6b5c" font-size="10" font-family="monospace" letter-spacing="3">BELGIQUE</text>
+    ${cities}${pins}
+    <text x="${px(3.30)}" y="${py(49.96)}" fill="#3f6b5c" font-size="9" font-family="monospace" letter-spacing="2">AISNE</text>
+
+  </svg>`;
+  fb.querySelectorAll('.fbpin').forEach(g => g.addEventListener('click', () => selectPin(+g.dataset.id)));
+}
+
+
+/* ===================== HUD INTEGRATION (équipe frontend) ===================== */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// machine à écrire (titre final dans aria-label pour les lecteurs d'écran)
+let twTimer;
+function typewrite(el, txt){
+  clearInterval(twTimer);
+  if(REDUCE){ el.textContent = txt; return; }
+  let i = 0; el.innerHTML = '<span class="caret">▌</span>';
+  twTimer = setInterval(() => {
+    i++;
+    el.innerHTML = esc(txt.slice(0,i)) + (i < txt.length ? '<span class="caret">▌</span>' : '');
+    if(i >= txt.length) clearInterval(twTimer);
+  }, 18);
+}
+function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+// position pixel d'un événement sur la carte (Leaflet ou fond SVG hors-ligne)
+function eventPoint(e){
+  const [la, lo] = jitter(e);
+  if(map && !$('#mapfallback').classList.contains('on')){
+    const p = map.latLngToContainerPoint([la, lo]);
+    return {x:p.x, y:p.y};
+  }
+  const svg = $('#mapfallback svg');
+  const sx = svg ? svg.clientWidth / FB.W : 1, sy = svg ? svg.clientHeight / FB.H : 1;
+  const k = Math.max(sx, sy); // slice
+  const ox = (svg ? (svg.clientWidth - FB.W*k)/2 : 0), oy = (svg ? (svg.clientHeight - FB.H*k)/2 : 0);
+  return {x: ox + fbX(lo)*k, y: oy + fbY(la)*k};
+}
+
+// verrouillage de cible : 4 coins de viseur qui se resserrent
+function lockOn(e){
+  const lock = $('#lock');
+  const p = eventPoint(e);
+  lock.style.left = p.x + 'px'; lock.style.top = p.y + 'px';
+  lock.classList.remove('on'); void lock.offsetWidth; lock.classList.add('on');
+}
+setInterval(() => { // suit la carte si elle bouge
+  if(selectedId && $('#lock').classList.contains('on')){
+    const e = EVENTS.find(x => x.id === selectedId); if(!e) return;
+    const p = eventPoint(e); $('#lock').style.left = p.x+'px'; $('#lock').style.top = p.y+'px';
+  }
+}, 250);
+
+// illumination des cibles au passage du faisceau radar
+(function radarHits(){
+  if(REDUCE) return;
+  const PERIOD = 4500; let t0 = performance.now(), raf;
+  function tick(now){
+    const radar = $('#radar');
+    if(currentView === 'carte' && radar.style.display !== 'none' && !document.body.classList.contains('discret')){
+      const ang = ((now - t0) / PERIOD * 360) % 360;
+      const rr = radar.getBoundingClientRect(), vr = $('#view-carte').getBoundingClientRect();
+      const cx = rr.left + rr.width/2 - vr.left, cy = rr.top + rr.height/2 - vr.top;
+      EVENTS.forEach(e => {
+        const p = eventPoint(e);
+        const a = (Math.atan2(p.x - cx, -(p.y - cy)) * 180/Math.PI + 360) % 360;
+        const d = (ang - a + 360) % 360;
+        const hit = d < 28 && Math.hypot(p.x-cx, p.y-cy) < rr.width/2;
+        $$(`.tgt[data-id="${e.id}"], .fbpin[data-id="${e.id}"]`).forEach(n => n.classList.toggle('hit', hit));
+      });
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange', () => { if(document.hidden) cancelAnimationFrame(raf); else { t0 = performance.now(); raf = requestAnimationFrame(tick); } });
+})();
+
+// zones de surveillance (secteurs pointillés) : ambre si le secteur a un signal
+const SECTORS = [['Lille',12000],['Dunkerque',10000],['Valenciennes',9000],['Douai',8000],['Cambrai',8000],['Maubeuge',8000],['Hazebrouck',7000]];
+function addZones(){
+  if(!map) return;
+  SECTORS.forEach(([n,r]) => {
+    const c = cityOf(n);
+    const active = EVENTS.some(e => e.city === n);
+    L.circle([c.lat, c.lon], {radius:r, interactive:false, color: active ? '#ffb547' : '#00ffb2', weight:1.2, opacity:.8, dashArray:'4 5', fillOpacity:.03, fillColor: active ? '#ffb547' : '#00ffb2'}).addTo(map);
+  });
+}
+
+// tiroir « dossier » à 3 crans
+const drawerStates = ['closed','mid','full'];
+let drawerIdx = 0;
+function setDrawer(i){
+  drawerIdx = (i + 3) % 3;
+  const d = $('#drawer');
+  d.classList.toggle('mid', drawerIdx === 1);
+  d.classList.toggle('full', drawerIdx === 2);
+  $('#drawerState').textContent = drawerIdx === 0 ? '▲ OUVRIR' : drawerIdx === 1 ? '▲ ÉTENDRE' : '▼ RÉDUIRE';
+  if(drawerIdx > 0){ $('#mapcard').classList.remove('on'); }
+}
+function renderDrawer(){
+  const list = [...EVENTS].sort((a,b)=>a.min-b.min);
+  $('#dcount').textContent = String(list.length).padStart(2,'0');
+  $('#drawerList').innerHTML = list.map(e => {
+    const c = CATS[e.cat], ci = cityOf(e.city);
+    return `<button class="card" style="--c:${c.c}" data-id="${e.id}"><span class="bar"></span><span class="ico">${c.ico}</span>
+      <span class="body"><span class="meta"><span class="cat">${c.label}</span><span class="time">${ago(e.min)}</span></span>
+      <h3>${e.title}</h3><span class="foot"><span class="city">◉ ${e.city} (${ci.d})</span><span>SRC: ${e.src}</span></span></span></button>`;
+  }).join('');
+  $$('#drawerList .card').forEach(b => b.addEventListener('click', () => { setDrawer(0); selectPin(+b.dataset.id); }));
+}
+(function drawerGestures(){
+  const h = $('#drawerHandle');
+  let y0 = null;
+  h.addEventListener('click', () => setDrawer(drawerIdx + 1));
+  h.addEventListener('pointerdown', ev => { y0 = ev.clientY; });
+  h.addEventListener('pointerup', ev => {
+    if(y0 === null) return;
+    const dy = ev.clientY - y0; y0 = null;
+    if(dy < -30){ setDrawer(Math.min(2, drawerIdx + 1)); h.dataset.skip = '1'; }
+    else if(dy > 30){ setDrawer(Math.max(0, drawerIdx - 1)); h.dataset.skip = '1'; }
+  });
+  h.addEventListener('click', ev => { if(h.dataset.skip){ delete h.dataset.skip; ev.stopImmediatePropagation(); } }, true);
+})();
+
+// boutons recentrer / mode discret
+$('#btnRecenter').addEventListener('click', () => {
+  if(map) map.fitBounds(REGION_BOUNDS, {paddingTopLeft:[10,90], paddingBottomRight:[10,170]});
+  toast('⌖ CARTE RECENTRÉE · DÉPARTEMENT 59');
+});
+function setDiscret(on){
+  document.body.classList.toggle('discret', on);
+  $('#btnDiscret').classList.toggle('on', on);
+}
+$('#btnDiscret').addEventListener('click', () => { const on = !document.body.classList.contains('discret'); setDiscret(on); toast(on ? '◐ MODE DISCRET ACTIVÉ' : '◉ MODE TACTIQUE ACTIVÉ'); });
+
+// glitch d'arrivée d'un nouveau signal
+function glitch(node){
+  if(REDUCE) return;
+  node.classList.remove('glitch'); void node.offsetWidth; node.classList.add('glitch');
+}
+
+// séquence de démarrage « connexion sécurisée » (1,5 s, sautable, une fois par session)
+(function boot(){
+  const b = $('#boot');
+  let seen = false; try{ seen = sessionStorage.getItem('nl-boot') === '1'; }catch(e){}
+  const force = new URLSearchParams(location.search).get('boot') === '1';
+  if((seen && !force) || REDUCE) return;
+  b.classList.add('on');
+  try{ sessionStorage.setItem('nl-boot','1'); }catch(e){}
+  const end = () => b.classList.remove('on');
+  const t = setTimeout(end, 1500);
+  b.addEventListener('click', () => { clearTimeout(t); end(); });
+})();
+
+/* ===================== TOGGLES ===================== */
+const TOGGLES = {
+  cat: Object.entries(CATS).map(([k,v]) => ({label:v.label, sub:'NOTIFICATIONS PUSH', c:v.c, on: k!=='sorties'})),
+  city: [['Lille',1],['Dunkerque',1],['Valenciennes',1],['Douai',0],['Villeneuve-d\'Ascq',0],['Maubeuge',0]].map(([n,on]) => ({label:n, sub:`DÉPARTEMENT ${cityOf(n).d}`, on:!!on})),
+  pref: [
+    {label:'Alertes officielles prioritaires', sub:'TOUJOURS NOTIFIER', on:true},
+    {label:'Résumé quotidien', sub:'07:30 CHAQUE MATIN', on:true},
+    {label:'Mode nuit', sub:'SILENCIEUX 23:00 → 07:00', on:false},
+    {label:'Sons tactiques', sub:'BIP À CHAQUE NOUVEAU SIGNAL', on:false},
+  ],
+  fx: [
+    {label:'Lignes de balayage (scanlines)', sub:'EFFET ÉCRAN CRT', on:true, fx:'scan'},
+    {label:'Balayage radar sur la carte', sub:'ANIMATION RADAR', on:true, fx:'radar'},
+  ],
+};
+function renderToggles(){
+  $$('.toggle-list').forEach(list => {
+    const g = list.dataset.group;
+    list.innerHTML = TOGGLES[g].map((t,i) => `<div class="trow" style="${t.c?`--c:${t.c}`:''}">
+      <div class="l"><i></i><div>${t.label}<small>${t.sub}</small></div></div>
+      <button class="switch ${t.on?'on':''}" data-g="${g}" data-i="${i}" role="switch" aria-checked="${t.on}" aria-label="${t.label}"></button></div>`).join('');
+  });
+  $$('.switch').forEach(s => s.addEventListener('click', () => {
+    const t = TOGGLES[s.dataset.g][+s.dataset.i];
+    t.on = !t.on;
+    s.classList.toggle('on', t.on); s.setAttribute('aria-checked', t.on);
+    if(t.fx === 'scan'){ $('#fx .scan').style.display = t.on ? '' : 'none'; $('#fx .sweep').style.display = t.on ? '' : 'none'; }
+    if(t.fx === 'radar'){ $('#radar').style.display = t.on ? '' : 'none'; }
+    toast(`${t.on?'◉ ACTIVÉ':'○ DÉSACTIVÉ'} · ${t.label.toUpperCase()}`);
+  }));
+}
+
+/* ===================== FAVOURITE CITIES ===================== */
+const favs = new Set(['Lille','Dunkerque','Valenciennes','Douai']);
+function renderCities(){
+  $('#citygrid').innerHTML = CITIES.map(c => `<button class="citybtn ${favs.has(c.n)?'on':''}" data-c="${c.n}">
+    <span>${c.n}<small>DÉP. ${c.d} · ${c.lat.toFixed(2)}N ${c.lon.toFixed(2)}E</small></span>
+    <span class="star">${favs.has(c.n)?'★':'☆'}</span></button>`).join('');
+  $('#favcount').textContent = String(favs.size).padStart(2,'0');
+  $$('.citybtn').forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.c;
+    favs.has(n) ? favs.delete(n) : favs.add(n);
+    renderCities();
+  }));
+}
+
+/* ===================== INIT ===================== */
+renderChips(); renderFeed(); renderToggles(); renderCities(); renderDrawer();
+
+// URL params for screenshots / deep links: ?screen=carte&pin=2&offline=1
+const params = new URLSearchParams(location.search);
+if(params.get('offline') === '1'){ window.L = undefined; }
+const scr = params.get('screen');
+if(scr === 'detail'){ openDetail(+(params.get('id') || 2)); }
+else if(scr){ go(scr); }
+if(scr === 'carte' && params.get('pin')){ setTimeout(()=>selectPin(+params.get('pin')), 400); }
+if(params.get('new') === '1'){ pushIncoming(); }
+if(params.get('drawer') === '1'){ setTimeout(()=>setDrawer(1), 300); }
+</script>
+</body>
+</html>
