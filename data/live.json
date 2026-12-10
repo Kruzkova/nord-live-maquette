@@ -1,5 +1,5 @@
 {
-"generated_at":"2026-12-10T13:41:08Z",
+"generated_at":"2026-12-10T14:30:55Z",
 "zone":"Nord (59) et Pas-de-Calais (62)",
 "vigilance":{
 "maj":"2026-12-10T05:00:07Z",
@@ -63,12 +63,6 @@
 {
 "type":"Travaux",
 "niveau":2,
-"lieu":"Saint-Georges-sur-l'Aa",
-"dir":"De Belgique - Oostende vers Paris"
-},
-{
-"type":"Travaux",
-"niveau":2,
 "lieu":"Saint-Omer-Capelle",
 "dir":"De Belgique - Oostende vers Paris"
 }
@@ -101,6 +95,12 @@
 "niveau":2,
 "lieu":"Roost-Warendin",
 "dir":"De Douchy-les-Mines (A2) vers Aix-Noulette (A26)"
+},
+{
+"type":"Accident",
+"niveau":3,
+"lieu":"Sainghin-en-Mélantois",
+"dir":"De Lille vers Belgique - Tournai"
 }
 ],
 "A21":[
@@ -109,6 +109,12 @@
 "niveau":2,
 "lieu":"Flers-en-Escrebieux",
 "dir":"De Douchy-les-Mines (A2) vers Aix-Noulette (A26)"
+},
+{
+"type":"Véhicule gênant",
+"niveau":2,
+"lieu":"Hénin-Beaumont",
+"dir":"De Aix-Noulette (A26) vers Douchy-les-Mines (A2)"
 }
 ],
 "A2":[
@@ -117,12 +123,6 @@
 "niveau":1,
 "lieu":"Haulchin",
 "dir":"De Paris vers Belgique - Bruxelles"
-},
-{
-"type":"Obstacle sur la chaussée",
-"niveau":2,
-"lieu":"Marly",
-"dir":"De Belgique - Bruxelles vers Paris"
 }
 ],
 "A27":[
@@ -133,28 +133,12 @@
 "dir":"De Lille vers Belgique - Tournai"
 }
 ],
-"A22":[
-{
-"type":"Accident",
-"niveau":3,
-"lieu":"Tourcoing",
-"dir":"De Belgique - Kortrijk vers Lille"
-}
-],
 "A25":[
 {
 "type":"Travaux",
 "niveau":2,
 "lieu":"Quaëdypre",
 "dir":"De Lille vers Dunkerque"
-}
-],
-"N356":[
-{
-"type":"Obstacle sur la chaussée",
-"niveau":2,
-"lieu":"Lille",
-"dir":"De Lille (A1 / A25) vers Roubaix"
 }
 ]
 },
@@ -217,7 +201,7 @@
 "trafic"
 ],
 "statut":"ok",
-"items":14
+"items":12
 },
 {
 "id":"ilevia",
@@ -668,16 +652,166 @@
 "sid":"openagenda"
 },
 {
+"id":"om-lille",
+"cat":"meteo",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"Lille : 12 °C, couvert, rafales 54 km/h",
+"detail":"Conditions actuelles : température 12.2 °C, vent moyen 26.8 km/h, rafales 54.4 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.6311&longitude=3.0468",
+"sid":"open-meteo"
+},
+{
+"id":"om-dunkerque",
+"cat":"meteo",
+"lieu":"Dunkerque",
+"dep":"59",
+"lat":51.0183,
+"lon":2.3431,
+"titre":"Dunkerque : 12 °C, pluie faible, rafales 48 km/h",
+"detail":"Conditions actuelles : température 11.8 °C, vent moyen 23.7 km/h, rafales 47.9 km/h, précipitations 0.5 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=51.0183&longitude=2.3431",
+"sid":"open-meteo"
+},
+{
+"id":"om-calais",
+"cat":"meteo",
+"lieu":"Calais",
+"dep":"62",
+"lat":50.9523,
+"lon":1.869,
+"titre":"Calais : 12 °C, bruine légère, rafales 57 km/h",
+"detail":"Conditions actuelles : température 12.5 °C, vent moyen 28.6 km/h, rafales 57.2 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.9523&longitude=1.869",
+"sid":"open-meteo"
+},
+{
+"id":"om-boulogne-sur-mer",
+"cat":"meteo",
+"lieu":"Boulogne-sur-Mer",
+"dep":"62",
+"lat":50.7303,
+"lon":1.6062,
+"titre":"Boulogne-sur-Mer : 12 °C, bruine légère, rafales 59 km/h",
+"detail":"Conditions actuelles : température 11.9 °C, vent moyen 31.9 km/h, rafales 59.0 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.7303&longitude=1.6062",
+"sid":"open-meteo"
+},
+{
+"id":"om-arras",
+"cat":"meteo",
+"lieu":"Arras",
+"dep":"62",
+"lat":50.2893,
+"lon":2.7679,
+"titre":"Arras : 12 °C, couvert, rafales 56 km/h",
+"detail":"Conditions actuelles : température 11.8 °C, vent moyen 27.8 km/h, rafales 56.5 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.2893&longitude=2.7679",
+"sid":"open-meteo"
+},
+{
+"id":"om-lens",
+"cat":"meteo",
+"lieu":"Lens",
+"dep":"62",
+"lat":50.4395,
+"lon":2.8191,
+"titre":"Lens : 12 °C, couvert, rafales 54 km/h",
+"detail":"Conditions actuelles : température 12.0 °C, vent moyen 27.1 km/h, rafales 54.4 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.4395&longitude=2.8191",
+"sid":"open-meteo"
+},
+{
+"id":"om-valenciennes",
+"cat":"meteo",
+"lieu":"Valenciennes",
+"dep":"59",
+"lat":50.362,
+"lon":3.5142,
+"titre":"Valenciennes : 12 °C, bruine légère, rafales 53 km/h",
+"detail":"Conditions actuelles : température 12.2 °C, vent moyen 27.3 km/h, rafales 52.6 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.362&longitude=3.5142",
+"sid":"open-meteo"
+},
+{
+"id":"om-maubeuge",
+"cat":"meteo",
+"lieu":"Maubeuge",
+"dep":"59",
+"lat":50.2834,
+"lon":3.9611,
+"titre":"Maubeuge : 11 °C, pluie faible, rafales 55 km/h",
+"detail":"Conditions actuelles : température 11.2 °C, vent moyen 28.5 km/h, rafales 54.7 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.2834&longitude=3.9611",
+"sid":"open-meteo"
+},
+{
+"id":"om-cambrai",
+"cat":"meteo",
+"lieu":"Cambrai",
+"dep":"59",
+"lat":50.1722,
+"lon":3.2413,
+"titre":"Cambrai : 12 °C, couvert, rafales 55 km/h",
+"detail":"Conditions actuelles : température 11.7 °C, vent moyen 26.1 km/h, rafales 55.1 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.1722&longitude=3.2413",
+"sid":"open-meteo"
+},
+{
+"id":"om-douai",
+"cat":"meteo",
+"lieu":"Douai",
+"dep":"59",
+"lat":50.3785,
+"lon":3.1004,
+"titre":"Douai : 12 °C, couvert, rafales 52 km/h",
+"detail":"Conditions actuelles : température 12.4 °C, vent moyen 25.8 km/h, rafales 51.5 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"niveau":1,
+"heure":"2026-12-10T14:30:00Z",
+"source":"Open-Meteo",
+"lien":"https://open-meteo.com/en/docs#latitude=50.3785&longitude=3.1004",
+"sid":"open-meteo"
+},
+{
 "id":"vl-synthese",
 "cat":"transports",
 "lieu":"Métropole lilloise",
 "dep":"59",
 "lat":50.6311,
 "lon":3.0468,
-"titre":"V'Lille : 2051 vélos disponibles dans 261 stations, 12 stations vides",
-"detail":"270 stations actives, 261 en service, 6 hors service ou en maintenance, 12 sans vélo disponible.",
+"titre":"V'Lille : 2030 vélos disponibles dans 263 stations, 10 stations vides",
+"detail":"270 stations actives, 263 en service, 6 hors service ou en maintenance, 10 sans vélo disponible.",
 "niveau":1,
-"heure":"2026-12-10T13:41:20Z",
+"heure":"2026-12-10T14:29:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -692,7 +826,7 @@
 "titre":"Station V'Lille « Centre Nautique » en maintenance",
 "detail":"Place de l'Abreuvoir, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-10T13:41:20Z",
+"heure":"2026-12-10T14:29:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -707,7 +841,7 @@
 "titre":"Station V'Lille « Mairie De Quartier Ouest » en maintenance",
 "detail":"182 Rue de l'Épeule, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-10T13:41:20Z",
+"heure":"2026-12-10T14:29:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -722,160 +856,42 @@
 "titre":"Station V'Lille « Delory Barbieux » en maintenance",
 "detail":"14 Avenue Gustave Delory, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-10T13:41:20Z",
+"heure":"2026-12-10T14:29:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
 },
 {
-"id":"om-lille",
-"cat":"meteo",
-"lieu":"Lille",
+"id":"bf-261210-001747-1",
+"cat":"trafic",
+"lieu":"Sainghin-en-Mélantois",
 "dep":"59",
-"lat":50.6311,
-"lon":3.0468,
-"titre":"Lille : 13 °C, bruine légère, rafales 53 km/h",
-"detail":"Conditions actuelles : température 12.6 °C, vent moyen 25.7 km/h, rafales 52.6 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.6311&longitude=3.0468",
-"sid":"open-meteo"
+"lat":50.59837,
+"lon":3.14866,
+"titre":"Bretelle · Accident · De Lille vers Belgique - Tournai (Sainghin-en-Mélantois)",
+"detail":"situé 7877 m à l'ouest de Baisieux - Camphin-en-Pévèle · De Lille vers Belgique - Tournai · Hors voie de circulation",
+"niveau":3,
+"heure":"2026-12-10T14:17:30Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"Bretelle",
+"sid":"bison-fute"
 },
 {
-"id":"om-dunkerque",
-"cat":"meteo",
-"lieu":"Dunkerque",
-"dep":"59",
-"lat":51.0183,
-"lon":2.3431,
-"titre":"Dunkerque : 12 °C, pluie faible, rafales 48 km/h",
-"detail":"Conditions actuelles : température 12.3 °C, vent moyen 25.2 km/h, rafales 48.2 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=51.0183&longitude=2.3431",
-"sid":"open-meteo"
-},
-{
-"id":"om-calais",
-"cat":"meteo",
-"lieu":"Calais",
+"id":"bf-261210-001718-1",
+"cat":"trafic",
+"lieu":"Hénin-Beaumont",
 "dep":"62",
-"lat":50.9523,
-"lon":1.869,
-"titre":"Calais : 13 °C, bruine légère, rafales 57 km/h",
-"detail":"Conditions actuelles : température 12.6 °C, vent moyen 27.1 km/h, rafales 56.9 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.9523&longitude=1.869",
-"sid":"open-meteo"
-},
-{
-"id":"om-boulogne-sur-mer",
-"cat":"meteo",
-"lieu":"Boulogne-sur-Mer",
-"dep":"62",
-"lat":50.7303,
-"lon":1.6062,
-"titre":"Boulogne-sur-Mer : 12 °C, couvert, rafales 56 km/h",
-"detail":"Conditions actuelles : température 12.0 °C, vent moyen 30.5 km/h, rafales 55.8 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.7303&longitude=1.6062",
-"sid":"open-meteo"
-},
-{
-"id":"om-arras",
-"cat":"meteo",
-"lieu":"Arras",
-"dep":"62",
-"lat":50.2893,
-"lon":2.7679,
-"titre":"Arras : 12 °C, couvert, rafales 60 km/h",
-"detail":"Conditions actuelles : température 12.1 °C, vent moyen 28.7 km/h, rafales 60.1 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"lat":50.43206,
+"lon":2.94892,
+"titre":"A21 · Véhicule gênant · De Aix-Noulette (A26) vers Douchy-les-Mines (A2) (Hénin-Beaumont)",
+"detail":"début : situé 554 m à l'est de Montigny-en-Gohelle, fin : situé 260 m à l'ouest de Hénin-Beaumont - Courrières · De Aix-Noulette (A26) vers Douchy-les-Mines (A2)",
 "niveau":2,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.2893&longitude=2.7679",
-"sid":"open-meteo"
-},
-{
-"id":"om-lens",
-"cat":"meteo",
-"lieu":"Lens",
-"dep":"62",
-"lat":50.4395,
-"lon":2.8191,
-"titre":"Lens : 12 °C, couvert, rafales 55 km/h",
-"detail":"Conditions actuelles : température 12.3 °C, vent moyen 27.2 km/h, rafales 54.7 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.4395&longitude=2.8191",
-"sid":"open-meteo"
-},
-{
-"id":"om-valenciennes",
-"cat":"meteo",
-"lieu":"Valenciennes",
-"dep":"59",
-"lat":50.362,
-"lon":3.5142,
-"titre":"Valenciennes : 12 °C, bruine légère, rafales 45 km/h",
-"detail":"Conditions actuelles : température 12.4 °C, vent moyen 22.0 km/h, rafales 45.0 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.362&longitude=3.5142",
-"sid":"open-meteo"
-},
-{
-"id":"om-maubeuge",
-"cat":"meteo",
-"lieu":"Maubeuge",
-"dep":"59",
-"lat":50.2834,
-"lon":3.9611,
-"titre":"Maubeuge : 11 °C, bruine légère, rafales 57 km/h",
-"detail":"Conditions actuelles : température 11.3 °C, vent moyen 22.9 km/h, rafales 56.9 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.2834&longitude=3.9611",
-"sid":"open-meteo"
-},
-{
-"id":"om-cambrai",
-"cat":"meteo",
-"lieu":"Cambrai",
-"dep":"59",
-"lat":50.1722,
-"lon":3.2413,
-"titre":"Cambrai : 12 °C, bruine, rafales 59 km/h",
-"detail":"Conditions actuelles : température 12.1 °C, vent moyen 30.7 km/h, rafales 59.4 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.1722&longitude=3.2413",
-"sid":"open-meteo"
-},
-{
-"id":"om-douai",
-"cat":"meteo",
-"lieu":"Douai",
-"dep":"59",
-"lat":50.3785,
-"lon":3.1004,
-"titre":"Douai : 12 °C, bruine légère, rafales 54 km/h",
-"detail":"Conditions actuelles : température 12.5 °C, vent moyen 27.5 km/h, rafales 53.6 km/h, précipitations 0.0 mm (dernier quart d'heure).",
-"niveau":1,
-"heure":"2026-12-10T13:30:00Z",
-"source":"Open-Meteo",
-"lien":"https://open-meteo.com/en/docs#latitude=50.3785&longitude=3.1004",
-"sid":"open-meteo"
+"heure":"2026-12-10T13:58:47Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"A21",
+"sid":"bison-fute"
 },
 {
 "id":"oa-59813241",
@@ -1059,22 +1075,6 @@
 "sid":"ici-faits"
 },
 {
-"id":"bf-261210-001573-1",
-"cat":"trafic",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.64211,
-"lon":3.0931,
-"titre":"N356 · Obstacle sur la chaussée · De Lille (A1 / A25) vers Roubaix (Lille)",
-"detail":"situé 253 m au sud de Aire du Barœul · De Lille (A1 / A25) vers Roubaix",
-"niveau":2,
-"heure":"2026-12-10T13:04:04Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"N356",
-"sid":"bison-fute"
-},
-{
 "id":"oa-94369612",
 "cat":"sorties",
 "lieu":"Haubourdin",
@@ -1136,22 +1136,6 @@
 "sid":"bison-fute"
 },
 {
-"id":"bf-261210-001546-1",
-"cat":"trafic",
-"lieu":"Tourcoing",
-"dep":"59",
-"lat":50.72945,
-"lon":3.12511,
-"titre":"A22 · Accident · De Belgique - Kortrijk vers Lille (Tourcoing)",
-"detail":"début : situé 475 m au sud de Tourcoing Bellencontre, fin : situé 1328 m au nord de Tourcoing Les-Francs · De Belgique - Kortrijk vers Lille",
-"niveau":3,
-"heure":"2026-12-10T12:55:52Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"A22",
-"sid":"bison-fute"
-},
-{
 "id":"bf-261210-001519-1",
 "cat":"trafic",
 "lieu":"Camphin-en-Pévèle",
@@ -1165,22 +1149,6 @@
 "source":"Bison Futé / DIR Nord",
 "lien":"https://www.bison-fute.gouv.fr/",
 "route":"A27",
-"sid":"bison-fute"
-},
-{
-"id":"bf-261210-001465-1",
-"cat":"trafic",
-"lieu":"Marly",
-"dep":"59",
-"lat":50.33781,
-"lon":3.52175,
-"titre":"A2 · Obstacle sur la chaussée · De Belgique - Bruxelles vers Paris (Marly)",
-"detail":"début : situé 270 m à l'ouest de Valenciennes centre, fin : situé 380 m à l'est de Viaduc de Trith-Saint-Léger · De Belgique - Bruxelles vers Paris · Hors voie de circulation",
-"niveau":2,
-"heure":"2026-12-10T12:30:26Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"A2",
 "sid":"bison-fute"
 },
 {
@@ -1241,22 +1209,6 @@
 "detail":"début : situé 942 m à l'ouest de Saint-Folquin - Grand-Fort-Phi, fin : situé 3237 m à l'est de Oye-Plage - Audruicq · De Belgique - Oostende vers Paris",
 "niveau":2,
 "heure":"2026-12-10T09:47:23Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"A16",
-"sid":"bison-fute"
-},
-{
-"id":"bf-261210-001041-1",
-"cat":"trafic",
-"lieu":"Saint-Georges-sur-l'Aa",
-"dep":"59",
-"lat":50.95708,
-"lon":2.14881,
-"titre":"A16 · Travaux · De Belgique - Oostende vers Paris (Saint-Georges-sur-l'Aa)",
-"detail":"début : situé 2697 m à l'ouest de Saint-Omer, fin : situé 214 m à l'est de Aire de Saint-Georges-sur-l'Aa · De Belgique - Oostende vers Paris",
-"niveau":2,
-"heure":"2026-12-10T09:27:18Z",
 "source":"Bison Futé / DIR Nord",
 "lien":"https://www.bison-fute.gouv.fr/",
 "route":"A16",
