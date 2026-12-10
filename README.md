@@ -20,6 +20,12 @@ Veille en temps réel du Nord (59) et du Pas-de-Calais (62) à partir de **donn�
 | OpenAgenda (jeu Opendatasoft « evenements-publics-openagenda ») | Licence Ouverte 1.0 |
 | geo.api.gouv.fr (communes) | Licence Ouverte 2.0 |
 | ICI Nord, France 3 Hauts-de-France (flux RSS) | titres + liens uniquement, contenus © éditeurs |
-| Fond de carte | © OpenStreetMap contributors, © CARTO, Esri |
+| Fonds de carte | © OpenStreetMap contributors ; Esri, HERE, Garmin (Dark Gray Canvas, World Transportation, Boundaries & Places) ; imagerie Esri, Maxar, Earthstar Geographics ; ombrage Esri, USGS, NASA ; © IGN Géoplateforme (Plan IGN v2, orthophotos, pentes) |
 
 Mise à jour manuelle : `pip install gtfs-realtime-bindings && python scripts/fetch_live.py`.
+
+## Interface « classifiée » (déc. 2026)
+- Écran d'accueil « accès aux données » : seul le choix (accepte / refuse) est gardé en `sessionStorage` (`nl-acces`). La position, si elle est autorisée, reste en mémoire sur l'appareil : jamais envoyée ni enregistrée. `?splash=0` pour passer l'écran, `?splash=1` pour le forcer.
+- Mentions CONFIDENTIEL / SECRET / TOP SECRET : habillage graphique. Le niveau d'un signal suit sa gravité (`niveau` 1 à 3 de `data/live.json`) ; toutes les données sont publiques.
+- Carte : 5 fonds (Tactique, Vision nocturne IGN, Satellite, Plan IGN, Ortho IGN), couches routes, noms de lieux, relief, pentes, communes, zones, signaux ; zoom 6 à 19 ; échelle.
+- Version précédente : `backups/index-avant-classifie-20261210-1556.html` (tag git `avant-classifie`). Tests : `python3 tools/check_classifie.py http://127.0.0.1:PORT/`.
