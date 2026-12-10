@@ -1,0 +1,36 @@
+name: NORD LIVE – données ouvertes
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # toutes les 15 min (GitHub peut décaler l'exécution)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dépendances (décodage GTFS-RT SNCF)
+        run: pip install --quiet gtfs-realtime-bindings
+      - name: Collecte des sources ouvertes
+        run: python scripts/fetch_live.py
+      - name: Publication de data/live.json
+        run: |
+          git config user.name "nord-live-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live.json
+          if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
+          git commit -m "data: synchro $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -X theirs origin main || true
+          git push

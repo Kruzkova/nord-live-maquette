@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Nord Live — Maquette</title>
+<title>Nord Live — veille open data Nord &amp; Pas-de-Calais</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -368,22 +369,39 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
 .tgt .p1tag{left:22px;top:22px}
 .tgt .p1tag.l{left:auto;right:22px}
 .tgt .p1tag.below{left:50%;right:auto;transform:translateX(-50%);top:30px}
+.exbanner.off{background:rgba(255,59,92,.18);color:#ff8095}
+.empty{margin:10px 14px;padding:18px 14px;border:1px dashed var(--line2);text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.6}
+.empty b{display:block;color:var(--red);letter-spacing:3px;font-weight:400;font-size:13px;margin-bottom:4px}
+.empty small{display:block;color:var(--dim);letter-spacing:1.5px;font-size:9.5px;margin-top:6px}
+.srcfoot{display:block;width:calc(100% - 28px);margin:6px 14px 18px;padding:11px;border:1px solid var(--line2);font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--cyan);background:rgba(0,229,255,.05);text-align:center}
+.srclink{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:var(--cyan);padding:0}
+button.tr{width:calc(100% - 28px);text-align:left;color:inherit;font:inherit}
+.srcintro{margin:4px 14px 12px;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.6}
+.srcintro b{color:var(--green);font-weight:400}
+.srcrow{display:flex;gap:10px;align-items:flex-start;margin:0 14px 8px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none}
+.srcrow i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:#2fe07a;box-shadow:0 0 8px #2fe07a}
+.srcrow i.ca{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.srcrow i.ko{background:var(--red);box-shadow:0 0 8px var(--red)}
+.srcrow span{flex:1;font-size:14px;line-height:1.25}
+.srcrow small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.5px;margin-top:3px;line-height:1.5}
+.srcrow em{font-style:normal;color:var(--cyan)}
+.actions a.btn{text-decoration:none}
 </style>
 </head>
 <body>
 
 <aside class="side">
-  <div class="tag">// MAQUETTE INTERACTIVE</div>
+  <div class="tag">// VEILLE OPEN DATA EN TEMPS RÉEL</div>
   <h1>NORD<span> LIVE</span></h1>
-  <div>Unité de veille départementale — Nord (59)</div>
+  <div>Nord (59) &amp; Pas-de-Calais (62) — données publiques officielles</div>
   <ul>
-    <li><span class="k">01</span> Fil en direct — nouveaux éléments simulés</li>
-    <li><span class="k">02</span> Carte tactique — radar, cibles, fiche contact</li>
-    <li><span class="k">03</span> Alertes — vigilance, axes A1/A2/A22/A23/A25/A16, transports</li>
-    <li><span class="k">04</span> Détail d'un événement — toucher une carte du fil</li>
-    <li><span class="k">05</span> Profil — villes favorites, notifications</li>
+    <li><span class="k">01</span> Trafic — Bison Futé / DIR Nord (DATEX II)</li>
+    <li><span class="k">02</span> Vigilance — Météo-France, Vigicrues</li>
+    <li><span class="k">03</span> Météo &amp; air — Open-Meteo, Atmo Hauts-de-France</li>
+    <li><span class="k">04</span> Transports — Ilévia, V'Lille (dataMEL), SNCF GTFS-RT</li>
+    <li><span class="k">05</span> Sorties — OpenAgenda · Sport &amp; faits divers — titres ICI Nord / France 3</li>
   </ul>
-  <div>Données d'exemple – maquette. Aucune information réelle.</div>
+  <div>Synchro automatique toutes les 15 min. Chaque signal indique son heure et sa source. <a href="#" onclick="go('sources');return false" style="color:var(--cyan)">Sources &amp; licences ▸</a></div>
 </aside>
 
 <div class="device">
@@ -398,7 +416,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
       <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#d8fff0" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#00ffb2"/><path d="M24 4v4a2 2 0 0 0 0-4z" fill="#d8fff0" opacity=".5"/></svg>
     </span>
   </div>
-  <div class="exbanner">DONNÉES D'EXEMPLE – MAQUETTE</div>
+  <div class="exbanner">CONNEXION AU FLUX…</div>
 
   <div class="views">
 
@@ -410,7 +428,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
             <div class="mark"><b>NL</b></div>
             <div>
               <h2>NORD<span> LIVE</span></h2>
-              <div class="sub">SURVEILLANCE ACTIVE · DÉPARTEMENT 59</div>
+              <div class="sub">OPEN DATA · NORD 59 · P.-DE-C. 62</div>
             </div>
           </div>
           <div class="live"><i></i>EN DIRECT</div>
@@ -418,11 +436,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
         <div class="telemetry">
           <div><small>POSITION</small><b>50.629°N 3.057°E</b></div>
           <div><small>SIGNAUX / 1H</small><b id="sigcount">27</b></div>
-          <div><small>DERNIÈRE MAJ</small><b id="lastupd">00:00:03</b></div>
+          <div><small>DERNIÈRE SYNCHRO</small><b id="lastupd">--:--</b></div>
         </div>
       </div>
       <div class="chips" id="chips"></div>
-      <div class="section-title"><span>▸ FLUX RÉGIONAL</span><span><b id="feedcount">0</b> ÉVÉNEMENTS</span></div>
+      <div class="section-title"><span>▸ FLUX RÉGIONAL</span><span><b id="feedcount">0</b> SIGNAUX · <button class="srclink" onclick="go('sources')">ⓘ SOURCES</button></span></div>
       <div class="scroll"><div class="feed" id="feed"></div></div>
     </section>
 
@@ -438,7 +456,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
       <div class="hud hud-top">
         <div class="hudbox brackets">
           <div><b>◉ NORD LIVE</b></div>
-          <div>CARTE TACTIQUE · <span class="t">NORD (59)</span></div>
+          <div>CARTE TACTIQUE · <span class="t">59 · 62</span></div>
           <div><span class="blink" style="color:var(--green)">●</span> SURVEILLANCE ACTIVE</div>
         </div>
         <div class="hudbox hud-right brackets">
@@ -454,7 +472,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
 
       <div class="lock" id="lock"><i></i><i></i><i></i><i></i><span class="tag">VERROUILLÉ</span></div>
 
-      <div class="nosignal" id="nosignal"><span class="blink">▲</span> AUCUN SIGNAL <span class="blink">▲</span><small>DERNIÈRE SYNCHRO <span id="synctime">09:12</span> · FOND SCHÉMATIQUE LOCAL</small></div>
+      <div class="nosignal" id="nosignal"><span class="blink">▲</span> FOND DE CARTE INDISPONIBLE <span class="blink">▲</span><small>DERNIÈRE SYNCHRO <span id="synctime">--:--</span> · FOND SCHÉMATIQUE LOCAL</small></div>
 
       <div class="mapbtns">
         <button id="btnRecenter" aria-label="Recentrer la carte" title="Recentrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
@@ -476,41 +494,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
           <div class="logo">
             <div class="mark"><b>!</b></div>
             <div><h2>ALERT<span style="color:var(--amber);text-shadow:0 0 12px rgba(255,181,71,.5)">ES</span></h2>
-            <div class="sub">CENTRE DE VIGILANCE // NORD 59</div></div>
+            <div class="sub">CENTRE DE VIGILANCE // 59 · 62</div></div>
           </div>
-          <div class="live" style="border-color:var(--amber);color:var(--amber)"><i style="background:var(--amber)"></i>3 ACTIVES</div>
+          <div class="live" style="border-color:var(--amber);color:var(--amber)"><i style="background:var(--amber)"></i>-- ACTIVES</div>
         </div>
       </div>
       <div class="scroll">
-        <div class="alert-hero brackets">
-          <div class="meta"><span>▲ VIGILANCE MÉTÉO · ORANGE</span><span>EXEMPLE</span></div>
-          <h3>Vent violent sur le littoral</h3>
-          <p>Rafales attendues sur le littoral du Nord, de Dunkerque à Bray-Dunes. Prudence sur le front de mer et dans le port.</p>
-        </div>
-
-        <div class="section-title"><span>▸ VIGILANCE PAR PHÉNOMÈNE</span></div>
-        <div class="vig-grid">
-          <div class="vig v-orange"><div class="dot">💨</div><b>VENT</b>ORANGE</div>
-          <div class="vig v-yellow"><div class="dot">🌧</div><b>PLUIE</b>JAUNE</div>
-          <div class="vig v-green"><div class="dot">🌊</div><b>VAGUES</b>VERT</div>
-          <div class="vig v-green"><div class="dot">❄</div><b>NEIGE</b>VERT</div>
-        </div>
-
-        <div class="section-title"><span>▸ TRAFIC AUTOROUTIER</span><span>TEMPS RÉEL SIMULÉ</span></div>
-        <div class="roads">
-          <div class="road"><span class="num">A1</span><span class="name">Lille ↔ Paris<small>Ralentissement secteur Seclin · +12 min</small></span><span class="st warn">RALENTI</span></div>
-          <div class="road"><span class="num">A25</span><span class="name">Lille ↔ Dunkerque<small>Circulation fluide</small></span><span class="st ok">FLUIDE</span></div>
-          <div class="road"><span class="num">A16</span><span class="name">Dunkerque ↔ frontière belge<small>Accident signalé près de Grande-Synthe · 1 voie neutralisée</small></span><span class="st bad">PERTURBÉ</span></div>
-          <div class="road"><span class="num">A2</span><span class="name">Combles ↔ Valenciennes ↔ Belgique<small>Travaux de nuit près de Valenciennes</small></span><span class="st warn">TRAVAUX</span></div>
-          <div class="road"><span class="num">A22</span><span class="name">Lille ↔ Neuville-en-Ferrain ↔ Belgique<small>Circulation fluide</small></span><span class="st ok">FLUIDE</span></div>
-          <div class="road"><span class="num">A23</span><span class="name">Lille ↔ Valenciennes<small>Ralentissement secteur Orchies · +8 min</small></span><span class="st warn">RALENTI</span></div>
-        </div>
-
-        <div class="section-title"><span>▸ PERTURBATIONS TRANSPORTS</span></div>
-        <div class="tr" style="--c:var(--blue)"><div class="op">TER</div><div class="txt">Ligne Lille ↔ Dunkerque : retards de 10 à 15 min<small>TRAFIC · EXEMPLE · IL Y A 8 MIN</small></div></div>
-        <div class="tr" style="--c:var(--magenta)"><div class="op">ILÉVIA</div><div class="txt">Métro ligne 2 : interruption Porte des Postes ↔ CH Dron<small>TRAVAUX · EXEMPLE · IL Y A 21 MIN</small></div></div>
-        <div class="tr" style="--c:var(--cyan)"><div class="op">VLILLE</div><div class="txt">Stations V'Lille indisponibles secteur Lille-Centre (maintenance)<small>VÉLOS · EXEMPLE · IL Y A 34 MIN</small></div></div>
-
+        <div id="alertlive"></div>
         <div class="section-title"><span>▸ NOTIFICATIONS PAR CATÉGORIE</span></div>
         <div class="toggle-list" data-group="cat"></div>
 
@@ -528,6 +518,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
       <div class="scroll" id="detailbody"></div>
     </section>
 
+    <!-- ============ SOURCES ============ -->
+    <section class="view" id="view-sources" data-name="sources">
+      <div class="dhead">
+        <button class="back" onclick="go(prevView && prevView !== 'sources' ? prevView : 'accueil')">◀ RETOUR</button>
+        <span class="id">SOURCES & LICENCES</span>
+      </div>
+      <div class="scroll"><div id="sourceslist"></div></div>
+    </section>
     <!-- ============ PROFIL ============ -->
     <section class="view" id="view-profil" data-name="profil">
       <div class="hdr" style="padding-bottom:6px">
@@ -557,7 +555,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
         <div class="section-title"><span>▸ AFFICHAGE TACTIQUE</span></div>
         <div class="toggle-list" data-group="fx"></div>
 
-        <div class="section-title" style="justify-content:center;padding-top:14px"><span>NORD LIVE v0.1 · MAQUETTE · DONNÉES D'EXEMPLE</span></div>
+        <div class="section-title"><span>▸ DONNÉES</span></div>
+        <button class="srcfoot" onclick="go('sources')">ⓘ SOURCES OFFICIELLES & LICENCES ▸</button>
+        <div class="section-title" style="justify-content:center;padding-top:14px"><span>NORD LIVE v0.2 · DONNÉES OUVERTES RÉELLES</span></div>
       </div>
     </section>
   </div>
@@ -566,7 +566,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
   <nav class="tabbar">
     <button class="tab on" data-go="accueil"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>Accueil</button>
     <button class="tab" data-go="carte"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Carte</button>
-    <button class="tab" data-go="alertes"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg><span class="badge">3</span>Alertes</button>
+    <button class="tab" data-go="alertes"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg><span class="badge">0</span>Alertes</button>
     <button class="tab" data-go="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>Profil</button>
   </nav>
   <div class="home-ind"></div>
@@ -577,21 +577,23 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
     <div class="ln" style="animation-delay:.1s">&gt; CONNEXION SÉCURISÉE…</div>
     <div class="ln" style="animation-delay:.35s">&gt; CHIFFREMENT ………… <span style="color:var(--cyan)">OK</span></div>
     <div class="ln" style="animation-delay:.6s">&gt; SATELLITES ………… <span style="color:var(--cyan)">4/4</span></div>
-    <div class="ln" style="animation-delay:.85s">&gt; DÉPARTEMENT 59 ……… <span style="color:var(--cyan)">VERROUILLÉ</span></div>
+    <div class="ln" style="animation-delay:.85s">&gt; SOURCES OUVERTES …… <span style="color:var(--cyan)">59 · 62</span></div>
     <div class="bar"><i></i></div>
-    <div class="skip">TOUCHER POUR PASSER · DONNÉES D'EXEMPLE</div>
+    <div class="skip">TOUCHER POUR PASSER · DONNÉES OUVERTES</div>
   </div>
   <div class="fx" id="fx"><div class="scan"></div><div class="vig"></div><div class="sweep"></div></div>
 </div>
 </div>
 
 <script>
-/* ===================== DATA (FICTIONAL EXAMPLE) ===================== */
+/* ===================== DONNÉES RÉELLES (open data) =====================
+   Les événements viennent de data/live.json, généré toutes les 15 min par
+   .github/workflows/live-data.yml (scripts/fetch_live.py). Aucune donnée inventée. */
 const CATS = {
   trafic:     {label:'Trafic',            ico:'🚗', c:'#ffb547'},
-  meteo:      {label:'Météo',             ico:'🌧️', c:'#00e5ff'},
+  meteo:      {label:'Météo & air',       ico:'🌧️', c:'#00e5ff'},
   faits:      {label:'Faits divers',      ico:'🚨', c:'#ff3b5c'},
-  sorties:    {label:'Événements',        ico:'🎭', c:'#d27bff'},
+  sorties:    {label:'Sorties',           ico:'🎭', c:'#d27bff'},
   transports: {label:'Transports',        ico:'🚆', c:'#5aa8ff'},
   sport:      {label:'Sport',             ico:'⚽', c:'#b6ff3d'},
   officiel:   {label:'Alertes officielles',ico:'⚠️', c:'#ff7a1a'},
@@ -608,87 +610,34 @@ const CITIES = [
   {n:'Maubeuge',           d:'59', lat:50.2775, lon:3.9734},
   {n:'Armentières',        d:'59', lat:50.6881, lon:2.8811},
   {n:'Hazebrouck',         d:'59', lat:50.7250, lon:2.5372},
-  {n:'Bailleul',           d:'59', lat:50.7358, lon:2.7350},
-  {n:'Avesnes-sur-Helpe',  d:'59', lat:50.1233, lon:3.9272},
-  {n:'Le Cateau-Cambrésis', short:'LE CATEAU', d:'59', lat:50.1053, lon:3.5447},
+  {n:'Arras',              d:'62', lat:50.2910, lon:2.7775},
+  {n:'Lens',               d:'62', lat:50.4320, lon:2.8333},
+  {n:'Calais',             d:'62', lat:50.9513, lon:1.8587},
+  {n:'Boulogne-sur-Mer',   short:'BOULOGNE', d:'62', lat:50.7264, lon:1.6147},
 ];
-
-let EVENTS = [
-  {id:1, cat:'trafic', city:'Lille', min:2, title:'Bouchon sur le périphérique sud, sortie Porte de Valenciennes',
-   desc:"Un ralentissement important est signalé sur le périphérique sud de Lille, dans le sens Porte de Valenciennes → Porte de Douai. Les temps de parcours sont estimés à +15 minutes.",
-   where:'Périphérique sud, Lille (59)', src:'Utilisateur', threat:2,
-   tl:[['Il y a 2 min','Ralentissement confirmé par plusieurs signalements'],['Il y a 6 min','Premier signalement utilisateur']]},
-  {id:2, cat:'meteo', city:'Dunkerque', min:5, title:'Rafales de vent sur le littoral du Nord, vigilance orange',
-   desc:"Des rafales soutenues sont attendues sur le littoral du Nord, de Dunkerque à Bray-Dunes. Il est conseillé d'éviter les promenades en bord de mer et de sécuriser les objets légers.",
-   where:'Littoral, Dunkerque (59)', src:'Préfecture (exemple)', threat:3,
-   tl:[['Il y a 5 min','Bulletin de vigilance mis à jour'],['Il y a 1 h','Passage en vigilance orange']]},
-  {id:3, cat:'transports', city:'Dunkerque', min:8, title:'TER Lille – Dunkerque : retards de 10 à 15 minutes',
-   desc:"Plusieurs trains de la ligne Lille ↔ Dunkerque circulent avec un retard compris entre 10 et 15 minutes suite à un incident technique en gare.",
-   where:'Gare de Dunkerque (59)', src:'Opérateur transport (exemple)', threat:2,
-   tl:[['Il y a 8 min','Retards annoncés'],['Il y a 20 min','Incident technique signalé']]},
-  {id:4, cat:'sport', city:'Villeneuve-d\'Ascq', min:12, title:'LOSC : affluence attendue autour du stade Pierre-Mauroy avant le coup d\'envoi',
-   desc:"Forte affluence attendue aux abords du stade Pierre-Mauroy avant la rencontre de ce soir. Des aménagements de circulation et un renfort des transports sont prévus.",
-   where:'Stade Pierre-Mauroy, Villeneuve-d\'Ascq (59)', src:'Utilisateur', threat:1,
-   tl:[['Il y a 12 min','Ouverture des portes']]},
-  {id:5, cat:'sorties', city:'Lille', min:18, title:'Marché de créateurs ce soir sur la Grand-Place',
-   desc:"Un marché de créateurs locaux s'installe sur la Grand-Place de Lille de 17h à 22h : artisans, food-trucks et animations musicales.",
-   where:'Grand-Place, Lille (59)', src:'Organisateur (exemple)', threat:1,
-   tl:[['Il y a 18 min','Installation des stands']]},
-  {id:6, cat:'officiel', city:'Maubeuge', min:24, title:'Coupure d\'eau programmée dans le centre-ville',
-   desc:"Une coupure d'eau est programmée dans le centre-ville de Maubeuge entre 22h et 5h pour des travaux sur le réseau.",
-   where:'Centre-ville, Maubeuge (59)', src:'Mairie (exemple)', threat:2,
-   tl:[['Il y a 24 min','Information publiée']]},
-  {id:7, cat:'faits', city:'Valenciennes', min:31, title:'Intervention des secours près de la gare, circulation déviée',
-   desc:"Les secours interviennent à proximité de la gare de Valenciennes. La circulation est déviée dans les rues adjacentes le temps de l'intervention.",
-   where:'Abords de la gare, Valenciennes (59)', src:'Utilisateur', threat:2,
-   tl:[['Il y a 31 min','Déviation mise en place']]},
-  {id:8, cat:'transports', city:'Dunkerque', min:36, title:'Port de Dunkerque : accès poids lourds ralenti (vent)',
-   desc:"En raison du vent, l'accès poids lourds au port de Dunkerque est ralenti. Des consignes de sécurité renforcées s'appliquent sur les terminaux.",
-   where:'Port de Dunkerque (59)', src:'Autorité portuaire (exemple)', threat:2,
-   tl:[['Il y a 36 min','Décalage annoncé']]},
-  {id:9, cat:'sport', city:'Lille', min:42, title:'LOSC : entraînement ouvert au public au domaine de Luchin',
-   desc:"Le LOSC ouvre une séance d'entraînement au public au domaine de Luchin. Accès libre dans la limite des places disponibles.",
-   where:'Domaine de Luchin, Camphin-en-Pévèle (59)', src:'Utilisateur', threat:1,
-   tl:[['Il y a 42 min','Annonce de la séance']]},
-  {id:10, cat:'trafic', city:'Cambrai', min:49, title:'Travaux de nuit sur l\'A2 près de Cambrai',
-   desc:"Des travaux de nuit sont programmés sur l'A2. Une voie sera neutralisée entre 21h et 6h, avec une vitesse limitée à 90 km/h.",
-   where:'A2, secteur Cambrai (59)', src:'Exploitant autoroutier (exemple)', threat:2,
-   tl:[['Il y a 49 min','Programmation confirmée']]},
-  {id:11, cat:'sorties', city:'Valenciennes', min:57, title:'Concert en plein air sur la place d\'Armes ce week-end',
-   desc:"Un concert en plein air est prévu samedi sur la place d'Armes de Valenciennes. Restauration sur place, accès gratuit.",
-   where:'Place d\'Armes, Valenciennes (59)', src:'Organisateur (exemple)', threat:1,
-   tl:[['Il y a 57 min','Programme dévoilé']]},
-  {id:12, cat:'meteo', city:'Roubaix', min:65, title:'Averses orageuses attendues en fin d\'après-midi',
-   desc:"Des averses localement orageuses sont attendues sur la métropole lilloise en fin d'après-midi. Prudence sur les routes.",
-   where:'Roubaix / Tourcoing (59)', src:'Utilisateur', threat:2,
-   tl:[['Il y a 1 h 05','Prévision mise à jour']]},
-];
-
-const INCOMING = [
-  {cat:'officiel', city:'Hazebrouck', title:'Exercice de sécurité civile : sirènes testées à midi',
-   desc:"Un exercice de sécurité civile est prévu : les sirènes seront testées brièvement à midi. Aucune action n'est requise de la part de la population.",
-   where:'Hazebrouck (59)', src:'Préfecture (exemple)', threat:1, tl:[['À l\'instant','Exercice annoncé']]},
-  {cat:'trafic', city:'Douai', title:'Ralentissement sur l\'A21 à hauteur de Douai',
-   desc:"Un ralentissement est signalé sur l'A21 à hauteur de Douai, suite à un véhicule en panne sur la bande d'arrêt d'urgence.",
-   where:'A21, Douai (59)', src:'Utilisateur', threat:2, tl:[['À l\'instant','Signalement reçu']]},
-  {cat:'transports', city:'Lille', title:'Ilévia métro ligne 2 : reprise progressive du trafic',
-   desc:"Le trafic reprend progressivement sur la ligne 2 du métro après une interruption technique. Fréquence réduite pendant 30 minutes.",
-   where:'Métro ligne 2, Lille (59)', src:'Opérateur transport (exemple)', threat:1, tl:[['À l\'instant','Reprise annoncée']]},
-  {cat:'sport', city:'Dunkerque', title:'USL Dunkerque : coup d\'envoi avancé à 20h45',
-   desc:"Le coup d'envoi de la rencontre de ce soir est avancé à 20h45. Les portes du stade ouvrent deux heures avant.",
-   where:'Stade Marcel-Tribut, Dunkerque (59)', src:'Utilisateur', threat:1, tl:[['À l\'instant','Horaire confirmé']]},
-];
+let EVENTS = [];
+let LIVE = null, LIVE_OFFLINE = false, LIVE_ERR = '';
+const PLACES = {};            // lieu -> {n,d,lat,lon}
+const UIDS = {}; let uidSeq = 1;  // id stable (numérique) par identifiant de source
+const SEEN = new Set();
 
 /* ===================== HELPERS ===================== */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const cityOf = n => CITIES.find(c => c.n === n) || CITIES[0];
+const cityOf = n => PLACES[n] || CITIES.find(c => c.n === n) || {n, d:'59', lat:50.6292, lon:3.0573};
 function ago(min){
+  const hm = m => { const h = Math.floor(m/60), r = Math.round(m%60); return `${h} h${r? ' '+String(r).padStart(2,'0'):''}`; };
+  if(min < -1){ const m = -min; return m < 60 ? `dans ${Math.round(m)} min` : m < 1440 ? `dans ${hm(m)}` : `dans ${Math.round(m/1440)} j`; }
   if(min < 1) return "à l'instant";
   if(min < 60) return `il y a ${Math.round(min)} min`;
-  const h = Math.floor(min/60), m = Math.round(min%60);
-  return `il y a ${h} h${m? ' '+String(m).padStart(2,'0'):''}`;
+  if(min < 1440) return `il y a ${hm(min)}`;
+  return `il y a ${Math.round(min/1440)} j`;
 }
+const minsSince = iso => (Date.now() - new Date(iso).getTime()) / 60000;
+const evMin = e => { const m = minsSince(e.heure); return e.cat === 'sorties' ? m : Math.max(0, m); };
+const timeLabel = e => e.cat === 'sorties' ? (e.min < 0 ? ago(e.min) : 'en cours') : ago(e.min);
+const hhmm = iso => { const d = new Date(iso); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+const sortKey = e => e.cat === 'sorties' ? (e.min < 0 ? 30 - e.min * 0.5 : 120) : e.min;
 function fmtCoord(lat, lon){
   return `${lat.toFixed(4)}°N ${lon.toFixed(4)}°E`;
 }
@@ -701,7 +650,7 @@ function toast(msg){
 /* ===================== NAVIGATION ===================== */
 let currentView = 'accueil', prevView = 'accueil';
 function go(name){
-  if(name !== 'detail') prevView = name;
+  if(name !== 'detail' && name !== 'sources') prevView = name;
   currentView = name;
   $$('.view').forEach(v => v.classList.toggle('active', v.dataset.name === name));
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.go === name));
@@ -719,43 +668,103 @@ function renderChips(){
   el.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; renderChips(); renderFeed(); }));
 }
 function renderFeed(newId){
-  const list = EVENTS.filter(e => filter==='all' || e.cat === filter).sort((a,b)=>a.min-b.min);
-  $('#feed').innerHTML = list.map(e => {
+  const list = EVENTS.filter(e => filter==='all' || e.cat === filter).sort((a,b)=>sortKey(a)-sortKey(b));
+  $('#feed').innerHTML = (list.length ? '' : emptyState()) + list.map(e => {
     const c = CATS[e.cat], ci = cityOf(e.city);
     return `<button class="card ${e.id===newId?'new':''}" style="--c:${c.c}" data-id="${e.id}">
       <span class="bar"></span>
       <span class="ico">${c.ico}</span>
       <span class="body">
-        <span class="meta"><span class="cat">${c.label}</span><span class="time">${ago(e.min)}</span></span>
-        <h3>${e.title}</h3>
-        <span class="foot"><span class="city">◉ ${e.city} (${ci.d})</span><span>SRC: ${e.src}</span></span>
+        <span class="meta"><span class="cat">${c.label}</span><span class="time">${timeLabel(e)}</span></span>
+        <h3>${esc(e.title)}</h3>
+        <span class="foot"><span class="city">◉ ${esc(e.city)} (${ci.d})</span><span>SRC : ${esc(e.src)}</span></span>
       </span></button>`;
-  }).join('');
+  }).join('') + `<button class="srcfoot" onclick="go('sources')">ⓘ SOURCES OFFICIELLES & LICENCES ▸</button>`;
   $('#feedcount').textContent = String(list.length).padStart(2,'0');
   $$('#feed .card').forEach(b => b.addEventListener('click', () => openDetail(+b.dataset.id)));
 }
-let nextId = 100;
-function pushIncoming(){
-  if(!INCOMING.length) return;
-  const n = INCOMING.shift();
-  const e = {...n, id: nextId++, min: 0};
-  EVENTS.unshift(e);
-  renderFeed(e.id);
-  renderDrawer();
-  glitch($('#view-accueil .logo h2'));
-  glitch($('#drawerHandle'));
-  $('#sigcount').textContent = String(27 + nextId - 100).padStart(2,'0');
-  refreshPins();
+function emptyState(){
+  const last = LIVE ? hhmm(LIVE.generated_at) : '--:--';
+  if(!LIVE) return `<div class="empty"><b>▲ AUCUN SIGNAL ▲</b>${LIVE_ERR ? 'Impossible de joindre le flux de données.' : 'Connexion au flux…'}<small>DERNIÈRE SYNCHRO ${last}</small></div>`;
+  return `<div class="empty"><b>◌ RAS</b>Aucun événement dans cette catégorie pour le moment.<small>DERNIÈRE SYNCHRO ${last}${LIVE_OFFLINE ? ' · HORS LIGNE' : ''}</small></div>`;
 }
-setInterval(pushIncoming, 7000);
 
-// time passing
+/* ===================== CHARGEMENT DES DONNÉES RÉELLES ===================== */
+function placeOf(it){
+  const n = it.lieu || 'Nord';
+  if(!PLACES[n]) PLACES[n] = {n, d: it.dep || '59', lat: it.lat, lon: it.lon};
+  return n;
+}
+function toEvent(it){
+  if(!UIDS[it.id]) UIDS[it.id] = uidSeq++;
+  return {id: UIDS[it.id], uid: it.id, cat: CATS[it.cat] ? it.cat : 'officiel', city: placeOf(it), lat: it.lat, lon: it.lon,
+    heure: it.heure, min: 0, title: it.titre, desc: it.detail || '', where: `${it.lieu || ''} (${it.dep || '59'})`,
+    src: it.source, link: it.lien, media: !!it.media, threat: Math.max(1, Math.min(3, it.niveau || 1)), route: it.route};
+}
+function applyLive(data, offline){
+  LIVE = data; LIVE_OFFLINE = !!offline;
+  const fresh = [];
+  EVENTS = (data.items || []).map(it => { const e = toEvent(it); e.min = evMin(e); if(SEEN.size && !SEEN.has(e.uid)) fresh.push(e.id); return e; });
+  EVENTS.forEach(e => SEEN.add(e.uid));
+  renderFeed(fresh[0]); renderDrawer(); renderAlertes(); renderSources(); refreshPins(); updateStatus();
+  if(fresh.length){ glitch($('#view-accueil .logo h2')); glitch($('#drawerHandle')); toast(`◉ ${fresh.length} NOUVEAU${fresh.length>1?'X':''} SIGNAL${fresh.length>1?'S':''}`); }
+}
+async function loadLive(){
+  const forceOff = new URLSearchParams(location.search).get('offline') === '1';
+  try{
+    if(forceOff) throw new Error('mode hors ligne simulé');
+    const r = await fetch('data/live.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const txt = await r.text(); const data = JSON.parse(txt);
+    try{ localStorage.setItem('nl-live', txt); }catch(e){}
+    LIVE_ERR = ''; applyLive(data, false); refreshMeteo();
+  }catch(err){
+    LIVE_ERR = String(err.message || err);
+    let cached = null; try{ cached = JSON.parse(localStorage.getItem('nl-live') || 'null'); }catch(e){}
+    if(cached && !forceOff) applyLive(cached, true);
+    else if(forceOff && cached) applyLive(cached, true);
+    else { LIVE_OFFLINE = true; renderFeed(); renderDrawer(); renderAlertes(); renderSources(); updateStatus(); }
+  }
+}
+// Open-Meteo autorise les appels directs (CORS) : on rafraîchit les relevés météo côté navigateur.
+const WMO = {0:'ciel clair',1:'plutôt dégagé',2:'partiellement nuageux',3:'couvert',45:'brouillard',48:'brouillard givrant',51:'bruine légère',53:'bruine',55:'bruine forte',56:'bruine verglaçante',57:'bruine verglaçante forte',61:'pluie faible',63:'pluie modérée',65:'pluie forte',66:'pluie verglaçante',67:'pluie verglaçante forte',71:'neige faible',73:'neige modérée',75:'neige forte',77:'grains de neige',80:'averses faibles',81:'averses',82:'averses violentes',85:'averses de neige',86:'fortes averses de neige',95:'orage',96:'orage avec grêle',99:'orage avec forte grêle'};
+async function refreshMeteo(){
+  const om = EVENTS.filter(e => e.uid.startsWith('om-'));
+  if(!om.length || LIVE_OFFLINE) return;
+  try{
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + om.map(e=>e.lat).join(',') + '&longitude=' + om.map(e=>e.lon).join(',') +
+      '&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,precipitation&timezone=UTC&models=meteofrance_seamless';
+    const r = await fetch(url); if(!r.ok) return;
+    let d = await r.json(); if(!Array.isArray(d)) d = [d];
+    d.forEach((x, i) => {
+      const e = om[i], c = x.current; if(!e || !c) return;
+      const g = Math.round(c.wind_gusts_10m || 0);
+      e.title = `${e.city} : ${Math.round(c.temperature_2m)} °C, ${WMO[c.weather_code] || '—'}, rafales ${g} km/h`;
+      e.desc = `Conditions actuelles : température ${c.temperature_2m} °C, vent moyen ${c.wind_speed_10m} km/h, rafales ${c.wind_gusts_10m} km/h, précipitations ${c.precipitation} mm (dernier quart d'heure). Relevé direct Open-Meteo.`;
+      e.heure = c.time + 'Z'; e.min = evMin(e);
+      e.threat = g >= 90 ? 3 : g >= 60 ? 2 : 1;
+    });
+    renderFeed(); renderDrawer(); refreshPins();
+  }catch(e){}
+}
+function updateStatus(){
+  const last = LIVE ? hhmm(LIVE.generated_at) : '--:--';
+  const age = LIVE ? minsSince(LIVE.generated_at) : 0;
+  $('#lastupd').textContent = LIVE ? `${last} · ${age < 1 ? '0' : Math.round(age)} MIN` : '--:--';
+  $('#sigcount').textContent = String(EVENTS.filter(e => e.min >= 0 && e.min < 60).length).padStart(2,'0');
+  const off = LIVE_OFFLINE || !LIVE;
+  const b = $('.exbanner');
+  b.classList.toggle('off', off);
+  b.textContent = off ? `AUCUN SIGNAL · DERNIÈRE SYNCHRO ${last}` : `DONNÉES RÉELLES · OPEN DATA · SYNCHRO ${last}`;
+  $('#view-accueil .live').innerHTML = off ? '<i></i>HORS LIGNE' : '<i></i>EN DIRECT';
+  $('#synctime').textContent = last;
+}
+setInterval(loadLive, 5 * 60 * 1000);
+// le temps passe : âge des événements recalculé à partir de leur horodatage
 setInterval(() => {
-  EVENTS.forEach(e => e.min += 1/6);
-  renderFeed();
-}, 10000);
-let upd = 3;
-setInterval(() => { upd++; if(upd>59) upd=0; $('#lastupd').textContent = '00:00:'+String(upd).padStart(2,'0'); }, 1000);
+  EVENTS.forEach(e => e.min = evMin(e));
+  renderFeed(); updateStatus();
+}, 30000);
 
 /* clock */
 function tickClock(){
@@ -774,27 +783,28 @@ function openDetail(id){
     <div class="dhero brackets" style="--c:${c.c}">
       <div class="r"></div><div class="r2"></div><div class="beam"></div>
       <div class="reticle"></div>
-      <div class="stamp">EXEMPLE</div>
-      <div class="cap">CIBLE : ${e.city.toUpperCase()} (${ci.d})<br>${fmtCoord(ci.lat, ci.lon)}<br>HORODATAGE : ${ago(e.min).toUpperCase()}</div>
+      <div class="stamp" style="${e.media?'':'color:var(--green);border-color:var(--green)'}">${e.media ? 'MÉDIA' : 'OPEN DATA'}</div>
+      <div class="cap">CIBLE : ${esc(e.city.toUpperCase())} (${ci.d})<br>${fmtCoord(e.lat, e.lon)}<br>HORODATAGE : ${ago(e.min).toUpperCase()} · ${hhmm(e.heure)}</div>
     </div>
     <div class="dbody">
       <span class="dcat" style="--c:${c.c}">${c.ico} ${c.label}</span>
-      <h1>${e.title}</h1>
-      <div class="dinfo"><span>◉ <b>${e.where}</b></span><span>◷ <b>${ago(e.min)}</b></span></div>
-      <div class="dtext"><p>${e.desc}</p></div>
+      <h1>${esc(e.title)}</h1>
+      <div class="dinfo"><span>◉ <b>${esc(e.where)}</b></span><span>◷ <b>${ago(e.min)}</b></span></div>
+      <div class="dtext"><p>${e.desc ? esc(e.desc) : (e.media ? `Titre publié par ${esc(e.src)}. L'article complet est à lire sur le site du média.` : '')}</p></div>
       <div class="section-title" style="padding-left:0"><span>▸ CHRONOLOGIE</span></div>
-      <div class="timeline">${e.tl.map(t=>`<div><small>${t[0]}</small>${t[1]}</div>`).join('')}</div>
-      <div class="srcbox"><div><small>SOURCE</small>${e.src}</div><div style="text-align:right"><small>FIABILITÉ</small><span style="color:var(--green)">NON VÉRIFIÉE · DÉMO</span></div></div>
+      <div class="timeline"><div><small>${ago(e.min).toUpperCase()} · ${hhmm(e.heure)}</small>${e.cat==='sorties' && e.min < 0 ? 'Début de l\'événement' : 'Publié / mis à jour par ' + esc(e.src)}</div>${LIVE ? `<div><small>${hhmm(LIVE.generated_at)}</small>Collecté par NORD LIVE (synchro automatique)</div>` : ''}</div>
+      <div class="srcbox"><div><small>SOURCE</small>${esc(e.src)}</div><div style="text-align:right"><small>TYPE</small><span style="color:var(--green)">${e.media ? 'MÉDIA · TITRE SEUL' : 'DONNÉE PUBLIQUE OUVERTE'}</span></div></div>
       <div class="actions">
-        <button class="btn fill" id="share">⇪ Partager</button>
-        <button class="btn" id="seemapon">⌖ Voir sur la carte</button>
+        <a class="btn fill" href="${esc(e.link || '#')}" target="_blank" rel="noopener">↗ Voir la source</a>
+        <button class="btn" id="share">⇪ Partager</button>
+        <button class="btn" id="seemapon">⌖ Carte</button>
       </div>
     </div>`;
   $('#share').addEventListener('click', () => {
-    const txt = `Nord Live (maquette) – ${e.title}`;
-    if(navigator.share){ navigator.share({title:'Nord Live', text:txt}).catch(()=>{}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(txt).catch(()=>{}); }
-    toast('⇪ LIEN DE PARTAGE COPIÉ (DÉMO)');
+    const txt = `${e.title} (${e.src})`;
+    if(navigator.share){ navigator.share({title:'Nord Live', text:txt, url:e.link}).catch(()=>{}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(txt + ' ' + (e.link||'')).catch(()=>{}); }
+    toast('⇪ LIEN DE LA SOURCE COPIÉ');
   });
   $('#seemapon').addEventListener('click', () => { go('carte'); setTimeout(()=>selectPin(e.id), 150); });
   go('detail');
@@ -808,9 +818,10 @@ function labelText(e){ const c = cityOf(e.city); return (c.short || c.n).toUpper
 function labelPos(e){
   const same = EVENTS.filter(x => x.city === e.city);
   if(same.indexOf(e) > 0) return 'hide';
+  if(!LABEL_POS[e.city] && !CITIES.some(c => c.n === e.city)) return 'hide';
   return LABEL_POS[e.city] || 'r';
 }
-const REGION_BOUNDS = [[49.95, 2.04], [51.11, 4.26]];
+const REGION_BOUNDS = [[50.0, 1.55], [51.11, 4.26]];
 function targetIcon(e, sel){
   const c = CATS[e.cat].c;
   const lp = labelPos(e);
@@ -818,11 +829,12 @@ function targetIcon(e, sel){
     `<div class="tgt ${sel?'sel':''} ${e.threat>=3?'p1':''}" data-id="${e.id}" style="--c:${c}"><div class="ring2"></div><div class="ring"></div><div class="ch"></div><div class="cv"></div><div class="dia"></div><div class="lbl ${lp}">${labelText(e)}</div>${e.threat>=3?`<div class="p1tag ${lp==='t'?'below':(lp==='l'?'l':'')}">P1</div>`:''}</div>`});
 }
 function jitter(e){
-  // spread pins that share a city
-  const same = EVENTS.filter(x => x.city === e.city);
+  // écarte les cibles qui partagent la même position (centroïde de commune)
+  const k = x => x.lat.toFixed(3) + ',' + x.lon.toFixed(3);
+  const same = EVENTS.filter(x => k(x) === k(e));
   const idx = same.indexOf(e);
-  const a = idx * 2.1;
-  return [cityOf(e.city).lat + (idx? Math.sin(a)*0.035 : 0), cityOf(e.city).lon + (idx? Math.cos(a)*0.05 : 0)];
+  const a = idx * 2.1, rr = 0.012 + idx * 0.004;
+  return [e.lat + (idx? Math.sin(a)*rr*0.7 : 0), e.lon + (idx? Math.cos(a)*rr : 0)];
 }
 function initMap(){
   if(mapReady) return;
@@ -882,8 +894,8 @@ function selectPin(id){
   card.innerHTML = `
     <button class="close" id="mcclose">✕</button>
     <div class="meta"><span class="cat" style="color:${c.c}">${c.ico} ${c.label.toUpperCase()}</span><span>${ago(e.min).toUpperCase()}</span><span>CIBLE #${String(1000+e.id)}</span></div>
-    <h3 id="mctitle" aria-label="${e.title}"></h3>
-    <div class="coords">⌖ ${e.city.toUpperCase()} (${ci.d}) · ${fmtCoord(ci.lat, ci.lon)}</div>
+    <h3 id="mctitle" aria-label="${esc(e.title)}"></h3>
+    <div class="coords">⌖ ${esc(e.city.toUpperCase())} (${ci.d}) · ${fmtCoord(e.lat, e.lon)} · ${esc(e.src)}</div>
     <div class="row">
       <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--muted)">NIVEAU <span class="threat ${e.threat>=3?'hi':''}">${thr}</span></div>
       <button class="btn" id="mcopen">Ouvrir le dossier ▸</button>
@@ -894,7 +906,7 @@ function selectPin(id){
   $('#mcclose').addEventListener('click', () => { card.classList.remove('on'); selectedId = null; $('#lock').classList.remove('on'); $('#view-carte').classList.remove('sel'); refreshPins(); });
   $('#mcopen').addEventListener('click', () => openDetail(e.id));
   refreshPins();
-  setHud(ci.lat, ci.lon);
+  setHud(e.lat, e.lon);
   lockOn(e);
 }
 
@@ -904,7 +916,7 @@ const OUTLINE = [
   [2.068,51.007],[2.149,51.034],[2.193,51.039],[2.363,51.054],[2.563,51.055],[2.633,50.946],[2.609,50.896],[2.616,50.840],[2.722,50.801],[2.791,50.732],[2.890,50.703],[2.950,50.751],[3.084,50.773],[3.171,50.759],[3.236,50.713],[3.240,50.659],[3.277,50.589],[3.308,50.519],[3.417,50.503],[3.505,50.528],[3.542,50.495],[3.650,50.464],[3.673,50.392],[3.680,50.329],[3.721,50.311],[3.770,50.351],[3.872,50.338],[3.976,50.347],[4.054,50.339],[4.128,50.274],[4.177,50.284],[4.179,50.227],[4.151,50.159],[4.202,50.106],[4.173,50.047],[4.152,49.985],[4.005,49.996],[3.908,50.020],[3.802,50.045],[3.681,50.058],[3.620,50.028],[3.529,50.037],[3.393,50.031],[3.292,50.015],[3.196,50.017],[3.098,50.044],[3.112,50.098],[3.132,50.145],[3.158,50.184],[3.185,50.231],[3.124,50.266],[3.016,50.276],[3.069,50.321],[2.995,50.388],[3.063,50.426],[3.022,50.443],[3.005,50.495],[2.891,50.501],[2.802,50.535],[2.827,50.617],[2.782,50.665],[2.755,50.615],[2.674,50.626],[2.583,50.634],[2.520,50.637],[2.392,50.677],[2.351,50.728],[2.381,50.779],[2.255,50.788],[2.188,50.876],[2.116,50.982]
 ];
 // Projection équirectangulaire corrigée (cos latitude) dans la zone visible du SVG (sous les HUD, au-dessus de la fiche)
-const FB = {W:390, H:774, lonMin:1.95, lonMax:4.35, latMin:49.93, latMax:51.15, box:{x:14, y:150, w:362, h:380}};
+const FB = {W:390, H:774, lonMin:1.50, lonMax:4.35, latMin:49.93, latMax:51.15, box:{x:14, y:150, w:362, h:380}};
 FB.k = Math.cos(50.54 * Math.PI/180);
 FB.scale = Math.min(FB.box.w / ((FB.lonMax-FB.lonMin)*FB.k), FB.box.h / (FB.latMax-FB.latMin));
 FB.ox = FB.box.x + (FB.box.w - (FB.lonMax-FB.lonMin)*FB.k*FB.scale)/2;
@@ -970,7 +982,7 @@ function typewrite(el, txt){
     if(i >= txt.length) clearInterval(twTimer);
   }, 18);
 }
-function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function esc(t){ return String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 // position pixel d'un événement sur la carte (Leaflet ou fond SVG hors-ligne)
 function eventPoint(e){
@@ -1047,13 +1059,13 @@ function setDrawer(i){
   if(drawerIdx > 0){ $('#mapcard').classList.remove('on'); }
 }
 function renderDrawer(){
-  const list = [...EVENTS].sort((a,b)=>a.min-b.min);
+  const list = [...EVENTS].sort((a,b)=>sortKey(a)-sortKey(b));
   $('#dcount').textContent = String(list.length).padStart(2,'0');
   $('#drawerList').innerHTML = list.map(e => {
     const c = CATS[e.cat], ci = cityOf(e.city);
     return `<button class="card" style="--c:${c.c}" data-id="${e.id}"><span class="bar"></span><span class="ico">${c.ico}</span>
-      <span class="body"><span class="meta"><span class="cat">${c.label}</span><span class="time">${ago(e.min)}</span></span>
-      <h3>${e.title}</h3><span class="foot"><span class="city">◉ ${e.city} (${ci.d})</span><span>SRC: ${e.src}</span></span></span></button>`;
+      <span class="body"><span class="meta"><span class="cat">${c.label}</span><span class="time">${timeLabel(e)}</span></span>
+      <h3>${esc(e.title)}</h3><span class="foot"><span class="city">◉ ${esc(e.city)} (${ci.d})</span><span>${esc(e.src)}</span></span></span></button>`;
   }).join('');
   $$('#drawerList .card').forEach(b => b.addEventListener('click', () => { setDrawer(0); selectPin(+b.dataset.id); }));
 }
@@ -1074,7 +1086,7 @@ function renderDrawer(){
 // boutons recentrer / mode discret
 $('#btnRecenter').addEventListener('click', () => {
   if(map) map.fitBounds(REGION_BOUNDS, {paddingTopLeft:[10,90], paddingBottomRight:[10,170]});
-  toast('⌖ CARTE RECENTRÉE · DÉPARTEMENT 59');
+  toast('⌖ CARTE RECENTRÉE · NORD & PAS-DE-CALAIS');
 });
 function setDiscret(on){
   document.body.classList.toggle('discret', on);
@@ -1101,10 +1113,73 @@ function glitch(node){
   b.addEventListener('click', () => { clearTimeout(t); end(); });
 })();
 
+/* ===================== ALERTES (vigilance, routes, transports) ===================== */
+const VCOL = {1:['v-green','VERT'],2:['v-yellow','JAUNE'],3:['v-orange','ORANGE'],4:['v-red','ROUGE']};
+const VFEM = {1:'verte',2:'jaune',3:'orange',4:'rouge'};
+const VICO = {'Vent violent':'💨','Pluie-inondation':'🌧','Orages':'⚡','Neige-verglas':'❄','Crues':'🌊','Grand froid':'🥶','Canicule':'☀','Vagues-submersion':'🌊'};
+const MAIN_ROADS = ['A1','A2','A16','A21','A22','A23','A25','A26','A27','N41','N356'];
+function renderAlertes(){
+  const box = $('#alertlive'); if(!box) return;
+  if(!LIVE){ box.innerHTML = emptyState(); return; }
+  const V = (LIVE.vigilance || {}).J || {}, V1 = (LIVE.vigilance || {}).J1 || {};
+  const mx = Math.max(1, ...['59','62','5999','6299'].map(k => V[k] ? V[k].max : 1));
+  const phen = {};
+  ['59','62'].forEach(d => Object.entries((V[d]||{}).phen||{}).forEach(([k,v]) => phen[k] = Math.max(phen[k]||1, v)));
+  const actifs = Object.entries(phen).filter(([,v]) => v > 1);
+  const mx1 = Math.max(1, ...['59','62'].map(k => V1[k] ? V1[k].max : 1));
+  const heroCol = ['', 'var(--green)', '#ffd23d', 'var(--amber)', 'var(--red)'][mx];
+  const items = EVENTS;
+  const traf = items.filter(e => e.cat === 'trafic');
+  const roads = {};
+  traf.forEach(e => (roads[e.route || 'Autre'] = roads[e.route || 'Autre'] || []).push(e));
+  const names = [...new Set([...MAIN_ROADS, ...Object.keys(roads)])];
+  const roadRows = names.map(r => {
+    const L = roads[r] || [];
+    const lv = Math.max(0, ...L.map(e => e.threat));
+    const st = !L.length ? ['ok','RAS'] : lv >= 3 ? ['bad','ACCIDENT'] : lv >= 2 ? ['warn','PERTURBÉ'] : ['warn','TRAVAUX'];
+    const sub = L.length ? L.slice(0,2).map(e => esc(e.title.split(' · ').slice(1,2).join('') + (e.city ? ' – ' + e.city : ''))).join(' · ') + (L.length > 2 ? ` · +${L.length-2}` : '') : 'Aucun événement signalé par Bison Futé';
+    return `<div class="road"><span class="num">${esc(r)}</span><span class="name">${L.length} événement${L.length>1?'s':''}<small>${sub}</small></span><span class="st ${st[0]}">${st[1]}</span></div>`;
+  }).join('');
+  const op = e => /ilévia/i.test(e.src) ? ['ILÉVIA','var(--magenta)'] : /v'lille/i.test(e.src) ? ['VLILLE','var(--cyan)'] : ['TER','var(--blue)'];
+  const tr = items.filter(e => e.cat === 'transports').sort((a,b)=>b.threat-a.threat || a.min-b.min).slice(0, 12).map(e => { const [o,c] = op(e);
+    return `<button class="tr" style="--c:${c}" onclick="openDetail(${e.id})"><div class="op">${o}</div><div class="txt">${esc(e.title.replace(/^(Ilévia|TER HDF|V'Lille)\s*:?\s*/,''))}<small>${esc(e.src).toUpperCase()} · ${ago(e.min).toUpperCase()}</small></div></button>`; }).join('');
+  const env = items.filter(e => e.uid.startsWith('vc-') || e.uid.startsWith('atmo-')).map(e =>
+    `<button class="tr" style="--c:${e.uid.startsWith('vc-') ? 'var(--cyan)' : 'var(--green)'}" onclick="openDetail(${e.id})"><div class="op">${e.uid.startsWith('vc-') ? 'CRUES' : 'AIR'}</div><div class="txt">${esc(e.title)}<small>${esc(e.src).toUpperCase()} · ${ago(e.min).toUpperCase()}</small></div></button>`).join('');
+  const nAct = items.filter(e => e.threat >= 2).length;
+  box.innerHTML = `
+    <div class="alert-hero brackets" style="border-color:${heroCol};--hc:${heroCol}">
+      <div class="meta" style="color:${heroCol}"><span>▲ VIGILANCE MÉTÉO-FRANCE · ${VFEM[mx].toUpperCase()}</span><span>MAJ ${LIVE.vigilance && LIVE.vigilance.maj ? hhmm(LIVE.vigilance.maj) : '--:--'}</span></div>
+      <h3>${mx <= 1 ? 'Pas de vigilance particulière' : 'Vigilance ' + VFEM[mx]} – Nord & Pas-de-Calais</h3>
+      <p>${actifs.length ? 'Phénomènes : ' + actifs.map(([k,v]) => `${k} (${VCOL[v][1].toLowerCase()})`).join(', ') + '.' : 'Aucun phénomène dangereux prévu aujourd\'hui.'} Demain : vigilance ${VFEM[mx1]}. <a href="https://vigilance.meteofrance.fr/" target="_blank" rel="noopener" style="color:var(--cyan)">vigilance.meteofrance.fr ↗</a></p>
+    </div>
+    <div class="section-title"><span>▸ VIGILANCE PAR PHÉNOMÈNE</span><span>59 + 62</span></div>
+    <div class="vig-grid">${Object.entries(phen).map(([k,v]) => `<div class="vig ${VCOL[v][0]}"><div class="dot">${VICO[k]||'•'}</div><b>${esc(k.toUpperCase().replace('PLUIE-INONDATION','PLUIE').replace('NEIGE-VERGLAS','NEIGE'))}</b>${VCOL[v][1]}</div>`).join('')}</div>
+    <div class="section-title"><span>▸ ROUTES NATIONALES</span><span>BISON FUTÉ · TEMPS RÉEL</span></div>
+    <div class="roads">${roadRows}</div>
+    <div class="section-title"><span>▸ PERTURBATIONS TRANSPORTS</span><span>ILÉVIA · TER · V'LILLE</span></div>
+    ${tr || '<div class="empty">Aucune perturbation signalée.</div>'}
+    <div class="section-title"><span>▸ CRUES & QUALITÉ DE L'AIR</span></div>
+    ${env}`;
+  $('#view-alertes .live').innerHTML = `<i style="background:var(--amber)"></i>${nAct} ACTIVE${nAct>1?'S':''}`;
+  $('.tab[data-go="alertes"] .badge').textContent = nAct;
+}
+
+/* ===================== SOURCES ===================== */
+function renderSources(){
+  const el = $('#sourceslist'); if(!el) return;
+  if(!LIVE){ el.innerHTML = emptyState(); return; }
+  const cnt = {}; EVENTS.forEach(e => cnt[e.cat] = (cnt[e.cat]||0) + 1);
+  el.innerHTML = `<div class="srcintro">Synchro automatique toutes les 15 min · dernière : <b>${hhmm(LIVE.generated_at)}</b>${LIVE_OFFLINE ? ' · <span style="color:var(--red)">HORS LIGNE (cache)</span>' : ''}<br>${EVENTS.length} signaux : ${Object.entries(cnt).map(([k,n]) => `${CATS[k] ? CATS[k].label : k} ${n}`).join(' · ')}</div>` +
+    LIVE.sources.map(s => `<a class="srcrow" href="${esc(s.url)}" target="_blank" rel="noopener">
+      <i class="${s.statut === 'ok' ? 'ok' : (s.statut === 'cache' ? 'ca' : 'ko')}"></i>
+      <span><b>${esc(s.nom)}</b><small>LICENCE : ${esc(s.licence)}<br>MAJ : ${esc(s.frequence)}${s.items ? ' · ' + s.items + ' signal' + (s.items>1?'s':'') : ''}${s.statut === 'cache' ? ' · SOURCE MUETTE, DERNIÈRES DONNÉES CONNUES' : s.statut !== 'ok' ? ' · INDISPONIBLE' : ''}</small></span><em>↗</em></a>`).join('') +
+    `<div class="srcintro">Médias : seuls le titre, l'heure et le lien sont repris depuis leurs flux RSS publics ; l'article reste sur le site de l'éditeur. Aucune donnée personnelle n'est collectée. Fond de carte © OpenStreetMap contributors © CARTO · Esri.</div>`;
+}
+
 /* ===================== TOGGLES ===================== */
 const TOGGLES = {
   cat: Object.entries(CATS).map(([k,v]) => ({label:v.label, sub:'NOTIFICATIONS PUSH', c:v.c, on: k!=='sorties'})),
-  city: [['Lille',1],['Dunkerque',1],['Valenciennes',1],['Douai',0],['Villeneuve-d\'Ascq',0],['Maubeuge',0]].map(([n,on]) => ({label:n, sub:`DÉPARTEMENT ${cityOf(n).d}`, on:!!on})),
+  city: [['Lille',1],['Dunkerque',1],['Valenciennes',1],['Arras',1],['Lens',0],['Calais',0],['Douai',0]].map(([n,on]) => ({label:n, sub:`DÉPARTEMENT ${cityOf(n).d}`, on:!!on})),
   pref: [
     {label:'Alertes officielles prioritaires', sub:'TOUJOURS NOTIFIER', on:true},
     {label:'Résumé quotidien', sub:'07:30 CHAQUE MATIN', on:true},
@@ -1148,17 +1223,19 @@ function renderCities(){
 }
 
 /* ===================== INIT ===================== */
-renderChips(); renderFeed(); renderToggles(); renderCities(); renderDrawer();
+renderChips(); renderFeed(); renderToggles(); renderCities(); renderDrawer(); renderAlertes(); renderSources(); updateStatus();
+const liveReady = loadLive();
 
 // URL params for screenshots / deep links: ?screen=carte&pin=2&offline=1
 const params = new URLSearchParams(location.search);
-if(params.get('offline') === '1'){ window.L = undefined; }
+if(params.get('offline') === '1' && params.get('nomap') === '1'){ window.L = undefined; }
 const scr = params.get('screen');
-if(scr === 'detail'){ openDetail(+(params.get('id') || 2)); }
-else if(scr){ go(scr); }
-if(scr === 'carte' && params.get('pin')){ setTimeout(()=>selectPin(+params.get('pin')), 400); }
-if(params.get('new') === '1'){ pushIncoming(); }
-if(params.get('drawer') === '1'){ setTimeout(()=>setDrawer(1), 300); }
+liveReady.then(() => {
+  if(scr === 'detail'){ openDetail(+(params.get('id') || 1)); }
+  else if(scr){ go(scr); }
+  if(scr === 'carte' && params.get('pin')){ setTimeout(()=>selectPin(+params.get('pin')), 400); }
+  if(params.get('drawer') === '1'){ setTimeout(()=>setDrawer(1), 300); }
+});
 </script>
 </body>
 </html>
