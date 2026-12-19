@@ -1,5 +1,5 @@
 {
-"generated_at":"2026-12-19T17:22:49Z",
+"generated_at":"2026-12-19T20:23:32Z",
 "zone":"Nord (59) et Pas-de-Calais (62)",
 "vigilance":{
 "maj":"2026-12-19T15:00:18Z",
@@ -53,12 +53,12 @@
 }
 },
 "routes":{
-"A23":[
+"N47":[
 {
-"type":"Obstacle sur la chaussée",
-"niveau":2,
-"lieu":"Orchies",
-"dir":"De Lille vers Valenciennes"
+"type":"Accident",
+"niveau":3,
+"lieu":"Vendin-le-Vieil",
+"dir":"De Lille vers Lens"
 }
 ]
 },
@@ -72,7 +72,8 @@
 "cats":[
 "meteo"
 ],
-"statut":"ok",
+"erreur":"HTTPError: HTTP Error 429: Too Many Requests",
+"statut":"cache",
 "items":10
 },
 {
@@ -96,7 +97,7 @@
 "cats":[
 "officiel"
 ],
-"erreur":"KeyError: 'lbentcru'",
+"erreur":"URLError: <urlopen error timed out>",
 "statut":"cache",
 "items":1
 },
@@ -134,7 +135,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":13
+"items":15
 },
 {
 "id":"vlille",
@@ -146,7 +147,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":3
+"items":4
 },
 {
 "id":"sncf",
@@ -158,7 +159,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":9
+"items":8
 },
 {
 "id":"openagenda",
@@ -218,7 +219,7 @@
 "faits"
 ],
 "statut":"ok",
-"items":4
+"items":5
 },
 {
 "id":"fond",
@@ -242,6 +243,156 @@
 }
 ],
 "items":[
+{
+"id":"oa-86836265",
+"cat":"sorties",
+"lieu":"CROIX",
+"dep":"59",
+"lat":50.67623,
+"lon":3.15061,
+"titre":"Le Noël de Clara, libre adaptation de Casse Noisette",
+"detail":"Dimanche 20 décembre, 10h30, 15h30 · Salle Debussy Croix, CROIX",
+"niveau":1,
+"heure":"2026-12-20T09:30:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/mariska/events/le-noel-de-clara-libre-adaptation-de-casse-noisette-5325509",
+"sid":"openagenda"
+},
+{
+"id":"oa-57779272",
+"cat":"sorties",
+"lieu":"Cysoing",
+"dep":"59",
+"lat":50.56224,
+"lon":3.21081,
+"titre":"Noël au Grenier",
+"detail":"19 et 20 décembre · Théâtre Mariska, Cysoing",
+"niveau":1,
+"heure":"2026-12-20T09:30:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/mariska/events/noel-au-grenier-9026616",
+"sid":"openagenda"
+},
+{
+"id":"oa-89546010",
+"cat":"sorties",
+"lieu":"LILLE",
+"dep":"59",
+"lat":50.6289,
+"lon":3.0578,
+"titre":"Père Noël Viendra-t-il cette Année ? - Théâtre la Comédie de Lille",
+"detail":"13 - 23 décembre · Théâtre la Comédie de Lille, LILLE",
+"niveau":1,
+"heure":"2026-12-20T09:30:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/fnac-spectacles/events/pere-noel-viendra-t-il-cette-annee-theatre-la-comedie-de-lille",
+"sid":"openagenda"
+},
+{
+"id":"oa-84652709",
+"cat":"sorties",
+"lieu":"Acheville",
+"dep":"62",
+"lat":50.38341,
+"lon":2.88432,
+"titre":"Rando-resto — Lille",
+"detail":"Dimanche 20 décembre, 10h00 · Départ du parcours « Le tour d'Acheville », Acheville",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/randodate/events/rando-resto-lille-3017202",
+"sid":"openagenda"
+},
+{
+"id":"oa-14460945",
+"cat":"sorties",
+"lieu":"Harnes",
+"dep":"62",
+"lat":50.44419,
+"lon":2.91337,
+"titre":"Rando-resto — Lens",
+"detail":"Dimanche 20 décembre, 10h00 · Départ du parcours « Le Bois de Florimond et les terrils », Harnes",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/randodate/events/rando-resto-lens-8236509",
+"sid":"openagenda"
+},
+{
+"id":"oa-25182698",
+"cat":"sorties",
+"lieu":"Douai",
+"dep":"59",
+"lat":50.37465,
+"lon":3.0751,
+"titre":"Les vitraux photographiques d'Augustin Boutique",
+"detail":"2 septembre - 31 décembre · Musée de la Chartreuse, Douai",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/bicentenaire-photographie-fr/events/les-vitraux-photographiques-daugustin-boutique",
+"sid":"openagenda"
+},
+{
+"id":"oa-59581569",
+"cat":"sorties",
+"lieu":"BOULOGNE-SUR-MER",
+"dep":"62",
+"lat":50.73051,
+"lon":1.59451,
+"titre":"Nausicaá - Centre National de la Mer - Saison 2026",
+"detail":"10 - 31 décembre · Nausicaà Centre National de la Mer, BOULOGNE-SUR-MER",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/fnac-spectacles/events/nausicaa-centre-national-de-la-mer-saison-2026",
+"sid":"openagenda"
+},
+{
+"id":"oa-36374723",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.64104,
+"lon":3.06294,
+"titre":"Le Musée de l’Hospice Comtesse",
+"detail":"19 janvier - 31 décembre · Musée de l'Hospice Comtesse, Lille",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/eurometropolis-lille-kortrijk-tournai/events/le-musee-de-lhospice-comtesse",
+"sid":"openagenda"
+},
+{
+"id":"oa-77300576",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63046,
+"lon":3.06281,
+"titre":"Le Palais des Beaux-Arts",
+"detail":"19 janvier - 31 décembre · Palais des beaux arts, Lille",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/eurometropolis-lille-kortrijk-tournai/events/le-palais-des-beaux-arts",
+"sid":"openagenda"
+},
+{
+"id":"oa-77460104",
+"cat":"sorties",
+"lieu":"Croix",
+"dep":"59",
+"lat":50.6667,
+"lon":3.16401,
+"titre":"La villa Cavrois",
+"detail":"20 janvier - 31 décembre · La Villa Cavrois, Croix",
+"niveau":1,
+"heure":"2026-12-20T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/eurometropolis-lille-kortrijk-tournai/events/la-villa-cavrois-6976360",
+"sid":"openagenda"
+},
 {
 "id":"oa-72127399",
 "cat":"sorties",
@@ -333,6 +484,66 @@
 "sid":"openagenda"
 },
 {
+"id":"vl-synthese",
+"cat":"transports",
+"lieu":"Métropole lilloise",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"V'Lille : 2065 vélos disponibles dans 263 stations, 28 stations vides",
+"detail":"270 stations actives, 263 en service, 6 hors service ou en maintenance, 28 sans vélo disponible.",
+"niveau":1,
+"heure":"2026-12-19T20:25:12Z",
+"source":"V'Lille (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/vlille",
+"sid":"vlille"
+},
+{
+"id":"vl-224",
+"cat":"transports",
+"lieu":"Roubaix",
+"dep":"59",
+"lat":50.69141,
+"lon":3.1627,
+"titre":"Station V'Lille « Centre Nautique » en maintenance",
+"detail":"Place de l'Abreuvoir, Roubaix. État : en maintenance.",
+"niveau":1,
+"heure":"2026-12-19T20:25:12Z",
+"source":"V'Lille (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/vlille",
+"sid":"vlille"
+},
+{
+"id":"vl-266",
+"cat":"transports",
+"lieu":"Roubaix",
+"dep":"59",
+"lat":50.6875,
+"lon":3.15856,
+"titre":"Station V'Lille « Mairie De Quartier Ouest » en maintenance",
+"detail":"182 Rue de l'Épeule, Roubaix. État : en maintenance.",
+"niveau":1,
+"heure":"2026-12-19T20:25:12Z",
+"source":"V'Lille (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/vlille",
+"sid":"vlille"
+},
+{
+"id":"vl-96",
+"cat":"transports",
+"lieu":"La Madeleine",
+"dep":"59",
+"lat":50.64543,
+"lon":3.07512,
+"titre":"Station V'Lille « Romarin » en maintenance",
+"detail":"92 Avenue de la République, La Madeleine. État : en maintenance.",
+"niveau":1,
+"heure":"2026-12-19T20:25:11Z",
+"source":"V'Lille (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/vlille",
+"sid":"vlille"
+},
+{
 "id":"oa-66179688",
 "cat":"sorties",
 "lieu":"Hazebrouck",
@@ -346,6 +557,38 @@
 "source":"OpenAgenda",
 "lien":"https://openagenda.com/shotgun/events/retro-private-winter-edition",
 "sid":"openagenda"
+},
+{
+"id":"il-a2bd2a46e3",
+"cat":"transports",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"Ilévia Ligne 14 : Actuellement, en raison d'une circulation dense, votre ligne est déviée : ► Dans les deux sens de circulation, les…",
+"detail":"Actuellement, en raison d'une circulation dense, votre ligne est déviée : ► Dans les deux sens de circulation, les arrêts Lycée Louis Pasteur, Thionville et Caserne Kléber ne sont pas desservis. Vous pouvez vous reporter aux arrêts Gare Lille Flandres et Ramadier.",
+"niveau":2,
+"heure":"2026-12-19T19:56:41Z",
+"source":"Ilévia (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/infos-trafic",
+"ligne":"Ligne 14",
+"sid":"ilevia"
+},
+{
+"id":"bf-261219-002368-1",
+"cat":"trafic",
+"lieu":"Vendin-le-Vieil",
+"dep":"62",
+"lat":50.46493,
+"lon":2.8313,
+"titre":"N47 · Accident · De Lille vers Lens (Vendin-le-Vieil)",
+"detail":"début : situé 1157 m au sud de Zone Industrielle Douvrin Nord, fin : situé 242 m au nord de Douvrin · De Lille vers Lens",
+"niveau":3,
+"heure":"2026-12-19T19:46:39Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"N47",
+"sid":"bison-fute"
 },
 {
 "id":"oa-82029448",
@@ -423,21 +666,6 @@
 "sid":"openagenda"
 },
 {
-"id":"oa-36081029",
-"cat":"sorties",
-"lieu":"ARRAS",
-"dep":"62",
-"lat":50.29024,
-"lon":2.77714,
-"titre":"Lynda Lemay & Jean-Félix Lalanne - Autour de leur guitare",
-"detail":"Samedi 19 décembre, 20h00 · Casino - Grand'Scène, ARRAS",
-"niveau":1,
-"heure":"2026-12-19T19:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/fnac-spectacles/events/lynda-lemay-and-jean-felix-lalanne-autour-de-leur-guitare-8051853",
-"sid":"openagenda"
-},
-{
 "id":"oa-94287383",
 "cat":"sorties",
 "lieu":"LILLE",
@@ -450,6 +678,21 @@
 "heure":"2026-12-19T19:00:00Z",
 "source":"OpenAgenda",
 "lien":"https://openagenda.com/fnac-spectacles/events/issa-doumbia-monsieur-doumbia-tournee",
+"sid":"openagenda"
+},
+{
+"id":"oa-36081029",
+"cat":"sorties",
+"lieu":"ARRAS",
+"dep":"62",
+"lat":50.29024,
+"lon":2.77714,
+"titre":"Lynda Lemay & Jean-Félix Lalanne - Autour de leur guitare",
+"detail":"Samedi 19 décembre, 20h00 · Casino - Grand'Scène, ARRAS",
+"niveau":1,
+"heure":"2026-12-19T19:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/fnac-spectacles/events/lynda-lemay-and-jean-felix-lalanne-autour-de-leur-guitare-8051853",
 "sid":"openagenda"
 },
 {
@@ -528,49 +771,36 @@
 "sid":"openagenda"
 },
 {
-"id":"vl-synthese",
+"id":"il-bc9ab69937",
 "cat":"transports",
-"lieu":"Métropole lilloise",
+"lieu":"Lille",
 "dep":"59",
 "lat":50.6311,
 "lon":3.0468,
-"titre":"V'Lille : 2019 vélos disponibles dans 265 stations, 32 stations vides",
-"detail":"270 stations actives, 265 en service, 5 hors service ou en maintenance, 32 sans vélo disponible.",
+"titre":"Ilévia Ligne L5 : Actuellement, en raison d'un accident , votre ligne est déviée : ► Dans les deux sens de circulation, les arrêts Gare…",
+"detail":"Actuellement, en raison d'un accident , votre ligne est déviée : ► Dans les deux sens de circulation, les arrêts Gare Rue de Tournai et Tanneurs ne sont pas desservis. Vous pouvez vous reporter aux arrêts Gare Lille Flandres et République Beaux-Arts.",
 "niveau":1,
-"heure":"2026-12-19T17:21:13Z",
-"source":"V'Lille (dataMEL)",
-"lien":"https://www.ilevia.fr/fr/vlille",
-"sid":"vlille"
+"heure":"2026-12-19T18:14:06Z",
+"source":"Ilévia (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/infos-trafic",
+"ligne":"Ligne L5",
+"sid":"ilevia"
 },
 {
-"id":"vl-224",
-"cat":"transports",
-"lieu":"Roubaix",
+"id":"f3-faits-fe03093b0f",
+"cat":"faits",
+"lieu":"Lille",
 "dep":"59",
-"lat":50.69141,
-"lon":3.1627,
-"titre":"Station V'Lille « Centre Nautique » en maintenance",
-"detail":"Place de l'Abreuvoir, Roubaix. État : en maintenance.",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"Manifestations du 19 décembre. \"On voulait juste se rassembler pour faire valoir nos droits\" : des manifestants empêchés de défiler par les forces de l'ordre à Lille",
+"detail":"",
 "niveau":1,
-"heure":"2026-12-19T17:21:13Z",
-"source":"V'Lille (dataMEL)",
-"lien":"https://www.ilevia.fr/fr/vlille",
-"sid":"vlille"
-},
-{
-"id":"vl-266",
-"cat":"transports",
-"lieu":"Roubaix",
-"dep":"59",
-"lat":50.6875,
-"lon":3.15856,
-"titre":"Station V'Lille « Mairie De Quartier Ouest » en maintenance",
-"detail":"182 Rue de l'Épeule, Roubaix. État : en maintenance.",
-"niveau":1,
-"heure":"2026-12-19T17:21:13Z",
-"source":"V'Lille (dataMEL)",
-"lien":"https://www.ilevia.fr/fr/vlille",
-"sid":"vlille"
+"heure":"2026-12-19T18:12:52Z",
+"source":"France 3 Hauts-de-France",
+"lien":"https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/lille/manifestations-du-19-decembre-on-voulait-juste-se-rassembler-pour-faire-valoir-nos-droits-des-manifestants-empeches-de-defiler-par-les-forces-de-l-ordre-a-lille-3469103.html",
+"media":true,
+"sid":"f3-faits"
 },
 {
 "id":"om-lille",
@@ -723,66 +953,6 @@
 "sid":"open-meteo"
 },
 {
-"id":"oa-32282502",
-"cat":"sorties",
-"lieu":"Hondschoote",
-"dep":"59",
-"lat":50.98086,
-"lon":2.58626,
-"titre":"Parole de Sapin à Hondschoote",
-"detail":"Samedi 19 décembre, 18h00 · Hôtel de Ville Hondschoote, Hondschoote",
-"niveau":1,
-"heure":"2026-12-19T17:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/rncap/events/parole-de-sapin-a-hondschoote",
-"sid":"openagenda"
-},
-{
-"id":"oa-56855551",
-"cat":"sorties",
-"lieu":"Boulogne-sur-Mer",
-"dep":"62",
-"lat":50.72493,
-"lon":1.60583,
-"titre":"LE BANQUET DE LA SAINTE CÉCILE - Jean-Pierre Bodin Cie La Mouline, Spectacle en complicité avec L’Harmonie Municipale de Boulogne-sur-Mer.",
-"detail":"18 et 19 décembre · Théâtre Monsigny, Boulogne-sur-Mer",
-"niveau":1,
-"heure":"2026-12-19T17:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/theatre-monsigny/events/le-banquet-de-la-sainte-cecile-jean-pierre-bodin-cie-la-mouline-spectacle-en-complicite-avec-lharmonie-municipale-de-boulogne-sur-mer",
-"sid":"openagenda"
-},
-{
-"id":"oa-74109437",
-"cat":"sorties",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.63689,
-"lon":3.06475,
-"titre":"Mahabharata, une histoire de la violence",
-"detail":"16 - 19 décembre · Théâtre du Nord, Lille",
-"niveau":1,
-"heure":"2026-12-19T17:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/planlibre/events/mahabharata-une-histoire-de-la-violence-9548693",
-"sid":"openagenda"
-},
-{
-"id":"sncf-486b3e9e41",
-"cat":"transports",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.6311,
-"lon":3.0468,
-"titre":"TER HDF : Perturbation publiée à 17:55",
-"detail":"Interruption des circulations sur la ligne Lille-Lens via Libercourt (C41) jusque 20h30. Motif : Obstacle sur la voie à Billy-Montigny. Pour comprendre les étapes du traitement d'un incident de ce type, cliquez sur ce lien : Infographie",
-"niveau":1,
-"heure":"2026-12-19T16:55:00Z",
-"source":"SNCF (GTFS-RT)",
-"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
-"sid":"sncf"
-},
-{
 "id":"sncf-c413257eee",
 "cat":"transports",
 "lieu":"Lille",
@@ -829,81 +999,6 @@
 "sid":"f3-faits"
 },
 {
-"id":"oa-39693432",
-"cat":"sorties",
-"lieu":"Hazebrouck",
-"dep":"59",
-"lat":50.71902,
-"lon":2.53587,
-"titre":"Contes de Noël à la maison de l'abbé Lemire",
-"detail":"16 et 19 décembre · Maison musée de l'abbé Lemire, Hazebrouck",
-"niveau":1,
-"heure":"2026-12-19T16:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/ville-dhazebrouck/events/contes-de-noel-a-la-maison-de-labbe-lemire",
-"sid":"openagenda"
-},
-{
-"id":"oa-88450552",
-"cat":"sorties",
-"lieu":"Villeneuve-d'Ascq",
-"dep":"59",
-"lat":50.61829,
-"lon":3.13308,
-"titre":"Ciné-club à la médiathèque",
-"detail":"Samedi 19 décembre, 17h00 · Médiathèque Till L'Espiègle, Villeneuve-d'Ascq",
-"niveau":1,
-"heure":"2026-12-19T16:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/agenda-culturel-de-villeneuve-dascq/events/cine-club-a-la-mediatheque-1003791",
-"sid":"openagenda"
-},
-{
-"id":"oa-51210827",
-"cat":"sorties",
-"lieu":"LILLE",
-"dep":"59",
-"lat":50.6304,
-"lon":3.05673,
-"titre":"Une Semaine pas Plus",
-"detail":"Samedi 19 décembre, 17h00 · Le Spotlight, LILLE",
-"niveau":1,
-"heure":"2026-12-19T16:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/fnac-spectacles/events/une-semaine-pas-plus-4998351",
-"sid":"openagenda"
-},
-{
-"id":"oa-32473242",
-"cat":"sorties",
-"lieu":"Villeneuve-d'Ascq",
-"dep":"59",
-"lat":50.62088,
-"lon":3.13056,
-"titre":"Ciné-club à la médiathèque !",
-"detail":"Samedi 19 décembre, 17h00 · Villeneuve d'Ascq/Médiathèque Till L'espiègle, Villeneuve-d'Ascq",
-"niveau":1,
-"heure":"2026-12-19T16:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/agenda-culturel-de-villeneuve-dascq/events/cine-club-at-the-media-library",
-"sid":"openagenda"
-},
-{
-"id":"oa-3614957",
-"cat":"sorties",
-"lieu":"LILLE",
-"dep":"59",
-"lat":50.6304,
-"lon":3.05673,
-"titre":"Axel Lattuada - P.E.R.A.V.",
-"detail":"18 et 19 décembre · Le Spotlight, LILLE",
-"niveau":1,
-"heure":"2026-12-19T16:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/fnac-spectacles/events/axel-lattuada-perav-3696191",
-"sid":"openagenda"
-},
-{
 "id":"il-32bcceee01",
 "cat":"transports",
 "lieu":"Lille",
@@ -948,22 +1043,6 @@
 "source":"Météo-France",
 "lien":"https://vigilance.meteofrance.fr/fr/pas-de-calais",
 "sid":"vigilance"
-},
-{
-"id":"bf-261219-001749-1",
-"cat":"trafic",
-"lieu":"Orchies",
-"dep":"59",
-"lat":50.46868,
-"lon":3.23304,
-"titre":"A23 · Obstacle sur la chaussée · De Lille vers Valenciennes (Orchies)",
-"detail":"début : situé 218 m au sud de Orchies, fin : situé 8663 m au nord de Saint-Amand centre · De Lille vers Valenciennes",
-"niveau":2,
-"heure":"2026-12-19T14:51:09Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"A23",
-"sid":"bison-fute"
 },
 {
 "id":"il-aa4002a08d",
@@ -1076,6 +1155,22 @@
 "lien":"https://www.ilevia.fr/fr/infos-trafic",
 "ligne":"Ligne C1",
 "sid":"ilevia"
+},
+{
+"id":"ici-faits-617e946bbd",
+"cat":"faits",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"Une femme de 65 ans décède après avoir été percutée par un fourgon à Lille, le conducteur placé en garde à vue",
+"detail":"",
+"niveau":1,
+"heure":"2026-12-19T14:01:37Z",
+"source":"ICI Nord",
+"lien":"https://www.ici.fr/hauts-de-france/nord-59/lille/une-femme-de-65-ans-dans-un-etat-grave-apres-avoir-ete-percutee-par-un-fourgon-a-lille-4751941",
+"media":true,
+"sid":"ici-faits"
 },
 {
 "id":"il-4184d7c0df",
@@ -1228,36 +1323,6 @@
 "source":"Atmo Hauts-de-France",
 "lien":"https://www.atmo-hdf.fr/",
 "sid":"atmo"
-},
-{
-"id":"oa-29457679",
-"cat":"sorties",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.62876,
-"lon":3.05267,
-"titre":"Exposition internationale collective : CALLISTO",
-"detail":"26 septembre - 19 décembre · Albedo Kitchen, Lille",
-"niveau":1,
-"heure":"2026-12-19T13:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/planlibre/events/exposition-internationale-collective-callisto",
-"sid":"openagenda"
-},
-{
-"id":"oa-559793",
-"cat":"sorties",
-"lieu":"Roubaix",
-"dep":"59",
-"lat":50.6911,
-"lon":3.18927,
-"titre":"La Condition Publique",
-"detail":"21 janvier - 31 décembre · La Condition Publique - Roubaix, Roubaix",
-"niveau":1,
-"heure":"2026-12-19T13:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/eurometropolis-lille-kortrijk-tournai/events/la-condition-publique-3139704",
-"sid":"openagenda"
 },
 {
 "id":"ici-faits-028ae93dfb",
@@ -1477,22 +1542,6 @@
 "lien":"https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/lille/rassemblement-a-lille-en-soutien-a-trois-eleves-dont-un-ecarte-de-son-lycee-et-soupconne-d-outrages-violences-et-degradations-3468374.html",
 "media":true,
 "sid":"f3-faits"
-},
-{
-"id":"ici-faits-6470c3d272",
-"cat":"faits",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.6311,
-"lon":3.0468,
-"titre":"Pimkie : la marque nordiste visée par une enquête pour des soupçons d'abus de biens sociaux et de blanchiment",
-"detail":"",
-"niveau":1,
-"heure":"2026-12-17T17:57:05Z",
-"source":"ICI Nord",
-"lien":"https://www.ici.fr/hauts-de-france/nord-59/pimkie-la-marque-nordiste-visee-par-une-enquete-pour-des-soupcons-d-abus-de-biens-sociaux-et-de-blanchiment-2116999",
-"media":true,
-"sid":"ici-faits"
 },
 {
 "id":"vc-synthese",
