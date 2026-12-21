@@ -1,5 +1,5 @@
 {
-"generated_at":"2026-12-20T23:58:50Z",
+"generated_at":"2026-12-21T03:50:40Z",
 "zone":"Nord (59) et Pas-de-Calais (62)",
 "vigilance":{
 "maj":"2026-12-20T15:00:07Z",
@@ -87,7 +87,7 @@
 "cats":[
 "officiel"
 ],
-"erreur":"KeyError: 'lbentcru'",
+"erreur":"URLError: <urlopen error timed out>",
 "statut":"cache",
 "items":1
 },
@@ -125,7 +125,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":1
+"items":0
 },
 {
 "id":"vlille",
@@ -149,7 +149,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":8
+"items":9
 },
 {
 "id":"openagenda",
@@ -675,10 +675,10 @@
 "dep":"59",
 "lat":50.6311,
 "lon":3.0468,
-"titre":"V'Lille : 2137 vélos disponibles dans 263 stations, 20 stations vides",
-"detail":"270 stations actives, 263 en service, 6 hors service ou en maintenance, 20 sans vélo disponible.",
+"titre":"V'Lille : 2142 vélos disponibles dans 264 stations, 18 stations vides",
+"detail":"270 stations actives, 264 en service, 6 hors service ou en maintenance, 18 sans vélo disponible.",
 "niveau":1,
-"heure":"2026-12-20T23:57:07Z",
+"heure":"2026-12-21T03:53:07Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -693,7 +693,7 @@
 "titre":"Station V'Lille « Romarin » en maintenance",
 "detail":"92 Avenue de la République, La Madeleine. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-20T23:57:07Z",
+"heure":"2026-12-21T03:53:07Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -708,7 +708,7 @@
 "titre":"Station V'Lille « Centre Nautique » en maintenance",
 "detail":"Place de l'Abreuvoir, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-20T23:57:07Z",
+"heure":"2026-12-21T03:53:07Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -723,7 +723,7 @@
 "titre":"Station V'Lille « Mairie De Quartier Ouest » en maintenance",
 "detail":"182 Rue de l'Épeule, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-20T23:57:07Z",
+"heure":"2026-12-21T03:53:07Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -735,10 +735,10 @@
 "dep":"59",
 "lat":50.6311,
 "lon":3.0468,
-"titre":"Lille : 7 °C, couvert, rafales 11 km/h",
-"detail":"Conditions actuelles : température 7.1 °C, vent moyen 5.6 km/h, rafales 10.8 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Lille : 8 °C, couvert, rafales 14 km/h",
+"detail":"Conditions actuelles : température 7.9 °C, vent moyen 6.5 km/h, rafales 14.4 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.6311&longitude=3.0468",
 "sid":"open-meteo"
@@ -750,10 +750,10 @@
 "dep":"59",
 "lat":51.0183,
 "lon":2.3431,
-"titre":"Dunkerque : 9 °C, couvert, rafales 16 km/h",
-"detail":"Conditions actuelles : température 9.1 °C, vent moyen 8.4 km/h, rafales 15.5 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Dunkerque : 9 °C, couvert, rafales 36 km/h",
+"detail":"Conditions actuelles : température 9.3 °C, vent moyen 19.0 km/h, rafales 35.6 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=51.0183&longitude=2.3431",
 "sid":"open-meteo"
@@ -765,10 +765,10 @@
 "dep":"62",
 "lat":50.9523,
 "lon":1.869,
-"titre":"Calais : 10 °C, pluie modérée, rafales 52 km/h",
-"detail":"Conditions actuelles : température 10.0 °C, vent moyen 24.2 km/h, rafales 51.8 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Calais : 9 °C, couvert, rafales 40 km/h",
+"detail":"Conditions actuelles : température 8.9 °C, vent moyen 20.1 km/h, rafales 40.3 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.9523&longitude=1.869",
 "sid":"open-meteo"
@@ -780,10 +780,10 @@
 "dep":"62",
 "lat":50.7303,
 "lon":1.6062,
-"titre":"Boulogne-sur-Mer : 8 °C, couvert, rafales 50 km/h",
-"detail":"Conditions actuelles : température 7.9 °C, vent moyen 29.7 km/h, rafales 50.0 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Boulogne-sur-Mer : 8 °C, couvert, rafales 38 km/h",
+"detail":"Conditions actuelles : température 8.1 °C, vent moyen 21.1 km/h, rafales 37.8 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.7303&longitude=1.6062",
 "sid":"open-meteo"
@@ -795,10 +795,10 @@
 "dep":"62",
 "lat":50.2893,
 "lon":2.7679,
-"titre":"Arras : 6 °C, couvert, rafales 14 km/h",
-"detail":"Conditions actuelles : température 6.2 °C, vent moyen 8.4 km/h, rafales 14.4 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Arras : 8 °C, bruine légère, rafales 20 km/h",
+"detail":"Conditions actuelles : température 8.1 °C, vent moyen 11.0 km/h, rafales 20.2 km/h, précipitations 0.1 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.2893&longitude=2.7679",
 "sid":"open-meteo"
@@ -810,10 +810,10 @@
 "dep":"62",
 "lat":50.4395,
 "lon":2.8191,
-"titre":"Lens : 7 °C, couvert, rafales 16 km/h",
-"detail":"Conditions actuelles : température 7.1 °C, vent moyen 8.7 km/h, rafales 16.2 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Lens : 8 °C, bruine légère, rafales 24 km/h",
+"detail":"Conditions actuelles : température 8.2 °C, vent moyen 11.5 km/h, rafales 24.5 km/h, précipitations 0.2 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.4395&longitude=2.8191",
 "sid":"open-meteo"
@@ -825,10 +825,10 @@
 "dep":"59",
 "lat":50.362,
 "lon":3.5142,
-"titre":"Valenciennes : 6 °C, couvert, rafales 9 km/h",
-"detail":"Conditions actuelles : température 5.8 °C, vent moyen 5.1 km/h, rafales 9.0 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Valenciennes : 7 °C, couvert, rafales 10 km/h",
+"detail":"Conditions actuelles : température 6.8 °C, vent moyen 5.0 km/h, rafales 9.7 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.362&longitude=3.5142",
 "sid":"open-meteo"
@@ -840,10 +840,10 @@
 "dep":"59",
 "lat":50.2834,
 "lon":3.9611,
-"titre":"Maubeuge : 5 °C, ciel clair, rafales 6 km/h",
-"detail":"Conditions actuelles : température 5.3 °C, vent moyen 5.4 km/h, rafales 5.8 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Maubeuge : 6 °C, couvert, rafales 12 km/h",
+"detail":"Conditions actuelles : température 5.5 °C, vent moyen 6.5 km/h, rafales 11.9 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.2834&longitude=3.9611",
 "sid":"open-meteo"
@@ -855,10 +855,10 @@
 "dep":"59",
 "lat":50.1722,
 "lon":3.2413,
-"titre":"Cambrai : 7 °C, couvert, rafales 8 km/h",
-"detail":"Conditions actuelles : température 6.6 °C, vent moyen 4.0 km/h, rafales 7.9 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Cambrai : 8 °C, couvert, rafales 14 km/h",
+"detail":"Conditions actuelles : température 7.5 °C, vent moyen 8.2 km/h, rafales 14.4 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.1722&longitude=3.2413",
 "sid":"open-meteo"
@@ -870,10 +870,10 @@
 "dep":"59",
 "lat":50.3785,
 "lon":3.1004,
-"titre":"Douai : 7 °C, couvert, rafales 15 km/h",
-"detail":"Conditions actuelles : température 6.8 °C, vent moyen 8.5 km/h, rafales 14.8 km/h, précipitations 0.0 mm (dernier quart d'heure).",
+"titre":"Douai : 8 °C, couvert, rafales 15 km/h",
+"detail":"Conditions actuelles : température 8.2 °C, vent moyen 7.5 km/h, rafales 15.1 km/h, précipitations 0.0 mm (dernier quart d'heure).",
 "niveau":1,
-"heure":"2026-12-20T23:45:00Z",
+"heure":"2026-12-21T03:45:00Z",
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.3785&longitude=3.1004",
 "sid":"open-meteo"
@@ -1295,22 +1295,6 @@
 "sid":"sncf"
 },
 {
-"id":"il-cf099c0245",
-"cat":"transports",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.6311,
-"lon":3.0468,
-"titre":"Ilévia Ligne 71 : Du 4 au 31 janvier 2027, dans le cadre des travaux de renouvellement des armoires techniques du tramway, les…",
-"detail":"Du 4 au 31 janvier 2027, dans le cadre des travaux de renouvellement des armoires techniques du tramway, les équipements des stations suivantes seront indisponibles (distributeur automatique de titres, valideurs, borne d'appel et écrans d'information voyageurs) : Du 4 au 18 janvier : les équipements sont indisponibles à la station Villa Cavrois uniquement sur le quai direction Roubaix. La station reste toutefois desservie. Nous vous invitons à utiliser les équipements situés sur le quai…",
-"niveau":1,
-"heure":"2026-12-20T03:00:00Z",
-"source":"Ilévia (dataMEL)",
-"lien":"https://www.ilevia.fr/fr/infos-trafic",
-"ligne":"Ligne 71",
-"sid":"ilevia"
-},
-{
 "id":"ici-faits-617e946bbd",
 "cat":"faits",
 "lieu":"Lille",
@@ -1384,6 +1368,21 @@
 "detail":"Des travaux de modernisation des installations sont en cours en gare de Maubeuge du 19 décembre 2026 au 30 janvier 2027.Ce train est modifié dans son parcours durant cette période.",
 "niveau":1,
 "heure":"2026-12-18T23:00:00Z",
+"source":"SNCF (GTFS-RT)",
+"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
+"sid":"sncf"
+},
+{
+"id":"sncf-25fe721e8d",
+"cat":"transports",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"TER HDF : Travaux prévus le Week-end des 16 et 17 Janvier 2027",
+"detail":"Des travaux de réalisation de la nouvelle liaison ferroviaire permettant le raccordement de Paris Nord-Creil-Amiens à Roissy-CDG sont prévus les 16 et 17 JanvierEn conséquence : L 'offre de transport sera modifiée et allégée durant cette période de travaux. Certains TER sont modifiés en horaires, en parcours, d'autres ne circulent pas. Certains trains sont déviés par Persan-Beaumont,d'autres par Ormoy-Villers, allongeant ainsi le temps de parcours. Certaines gares ne sont pas desservies…",
+"niveau":1,
+"heure":"2026-12-16T09:46:00Z",
 "source":"SNCF (GTFS-RT)",
 "lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
 "sid":"sncf"
