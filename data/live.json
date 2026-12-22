@@ -1,5 +1,5 @@
 {
-"generated_at":"2026-12-21T20:21:18Z",
+"generated_at":"2026-12-22T02:14:39Z",
 "zone":"Nord (59) et Pas-de-Calais (62)",
 "vigilance":{
 "maj":"2026-12-21T15:00:07Z",
@@ -59,12 +59,14 @@
 "niveau":1,
 "lieu":"Roost-Warendin",
 "dir":"De Aix-Noulette (A26) vers Douchy-les-Mines (A2)"
-},
+}
+],
+"A1":[
 {
-"type":"Travaux",
+"type":"Véhicule gênant",
 "niveau":2,
-"lieu":"Noyelles-sous-Lens",
-"dir":"De Douchy-les-Mines (A2) vers Aix-Noulette (A26)"
+"lieu":"Templemars",
+"dir":"De Paris vers Lille"
 }
 ]
 },
@@ -78,7 +80,8 @@
 "cats":[
 "meteo"
 ],
-"statut":"ok",
+"erreur":"URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+"statut":"cache",
 "items":10
 },
 {
@@ -102,7 +105,7 @@
 "cats":[
 "officiel"
 ],
-"erreur":"URLError: <urlopen error timed out>",
+"erreur":"KeyError: 'lbentcru'",
 "statut":"cache",
 "items":1
 },
@@ -164,7 +167,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":12
+"items":10
 },
 {
 "id":"openagenda",
@@ -526,7 +529,7 @@
 "lat":50.35522,
 "lon":3.5024,
 "titre":"Le Noël de Clara, libre adaptation de Casse Noisette",
-"detail":"20 - 23 décembre · Le Kastelet Valenciennes, VALENCIENNES",
+"detail":"22 et 23 décembre · Le Kastelet Valenciennes, VALENCIENNES",
 "niveau":1,
 "heure":"2026-12-22T09:30:00Z",
 "source":"OpenAgenda",
@@ -690,10 +693,10 @@
 "dep":"59",
 "lat":50.6311,
 "lon":3.0468,
-"titre":"V'Lille : 2203 vélos disponibles dans 265 stations, 16 stations vides",
-"detail":"270 stations actives, 265 en service, 5 hors service ou en maintenance, 16 sans vélo disponible.",
+"titre":"V'Lille : 2203 vélos disponibles dans 264 stations, 13 stations vides",
+"detail":"270 stations actives, 264 en service, 5 hors service ou en maintenance, 13 sans vélo disponible.",
 "niveau":1,
-"heure":"2026-12-21T20:23:08Z",
+"heure":"2026-12-22T02:15:13Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -708,7 +711,7 @@
 "titre":"Station V'Lille « Centre Nautique » en maintenance",
 "detail":"Place de l'Abreuvoir, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-21T20:23:08Z",
+"heure":"2026-12-22T02:15:13Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -723,10 +726,41 @@
 "titre":"Station V'Lille « Mairie De Quartier Ouest » en maintenance",
 "detail":"182 Rue de l'Épeule, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-21T20:23:08Z",
+"heure":"2026-12-22T02:15:13Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
+},
+{
+"id":"bf-261222-000066-1",
+"cat":"trafic",
+"lieu":"Templemars",
+"dep":"59",
+"lat":50.5629,
+"lon":3.07068,
+"titre":"A1 · Véhicule gênant · De Paris vers Lille (Templemars)",
+"detail":"situé 2594 m au sud de Centre Commercial · De Paris vers Lille · Hors voie de circulation",
+"niveau":2,
+"heure":"2026-12-22T00:52:37Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"A1",
+"sid":"bison-fute"
+},
+{
+"id":"oa-7434212",
+"cat":"sorties",
+"lieu":"Hazebrouck",
+"dep":"59",
+"lat":50.71944,
+"lon":2.5318,
+"titre":"Stage de recherche sur les communs",
+"detail":"19 - 22 décembre · Institut agricole, Hazebrouck",
+"niveau":1,
+"heure":"2026-12-21T23:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/agregation-agenda-transiscope/events/stage-de-recherche-sur-les-communs",
+"sid":"openagenda"
 },
 {
 "id":"om-lille",
@@ -879,37 +913,6 @@
 "sid":"open-meteo"
 },
 {
-"id":"bf-261221-002514-1",
-"cat":"trafic",
-"lieu":"Noyelles-sous-Lens",
-"dep":"62",
-"lat":50.43225,
-"lon":2.857,
-"titre":"A21 · Travaux · De Douchy-les-Mines (A2) vers Aix-Noulette (A26) (Noyelles-sous-Lens)",
-"detail":"début : situé 3680 m à l'ouest de Montigny-en-Gohelle, fin : situé 659 m à l'est de A21 / A211 · De Douchy-les-Mines (A2) vers Aix-Noulette (A26)",
-"niveau":2,
-"heure":"2026-12-21T20:01:36Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"A21",
-"sid":"bison-fute"
-},
-{
-"id":"sncf-35bab0e3eb",
-"cat":"transports",
-"lieu":"Valenciennes",
-"dep":"59",
-"lat":50.362,
-"lon":3.5142,
-"titre":"TER HDF : Fin de perturbation publiée à 20:32",
-"detail":"Valenciennes-Douai : L'incident est dorénavant terminé, la circulation reprend progressivement.",
-"niveau":1,
-"heure":"2026-12-21T19:32:00Z",
-"source":"SNCF (GTFS-RT)",
-"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
-"sid":"sncf"
-},
-{
 "id":"ici-sport-62fda7a3ad",
 "cat":"sport",
 "lieu":"Villeneuve-d'Ascq",
@@ -1011,7 +1014,7 @@
 "lat":50.63186,
 "lon":3.04699,
 "titre":"Qualité de l'air à Lille : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1026,7 +1029,7 @@
 "lat":51.03012,
 "lon":2.33668,
 "titre":"Qualité de l'air à Dunkerque : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1041,7 +1044,7 @@
 "lat":50.29002,
 "lon":2.76606,
 "titre":"Qualité de l'air à Arras : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1056,7 +1059,7 @@
 "lat":50.95059,
 "lon":1.87525,
 "titre":"Qualité de l'air à Calais : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1071,7 +1074,7 @@
 "lat":50.43765,
 "lon":2.82124,
 "titre":"Qualité de l'air à Lens : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1086,7 +1089,7 @@
 "lat":50.35911,
 "lon":3.51617,
 "titre":"Qualité de l'air à Valenciennes : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1101,7 +1104,7 @@
 "lat":50.72678,
 "lon":1.60613,
 "titre":"Qualité de l'air à Boulogne-sur-Mer : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1116,7 +1119,7 @@
 "lat":50.38177,
 "lon":3.09084,
 "titre":"Qualité de l'air à Douai : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-21T13:10:18Z",
 "source":"Atmo Hauts-de-France",
@@ -1276,21 +1279,6 @@
 "source":"SNCF (GTFS-RT)",
 "lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
 "sid":"sncf"
-},
-{
-"id":"oa-7434212",
-"cat":"sorties",
-"lieu":"Hazebrouck",
-"dep":"59",
-"lat":50.71944,
-"lon":2.5318,
-"titre":"Stage de recherche sur les communs",
-"detail":"19 - 22 décembre · Institut agricole, Hazebrouck",
-"niveau":1,
-"heure":"2026-12-20T23:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/agregation-agenda-transiscope/events/stage-de-recherche-sur-les-communs",
-"sid":"openagenda"
 },
 {
 "id":"ici-sport-fcb9aec8a5",
@@ -1463,21 +1451,6 @@
 "detail":"🚧Des travaux d'entretien aux abords des voies seront réalisés du lundi 11 au vendredi 15 janvier sur la ligne Laon <> Tergnier. L‘offre de transport des TER P20 sera modifiée en milieu de journée.🚌Un autocar de substitution sera mis en place à certains horaires.ℹ️ Nous vous invitons, dès à présent, à prendre connaissance de l'offre de transport proposée sur votre ligne sur le site TER Hauts-de-France, SNCF Connect ou toute autre application de mobilité.➡️Pour plus d'infos, vous pouvez…",
 "niveau":1,
 "heure":"2026-12-20T06:12:00Z",
-"source":"SNCF (GTFS-RT)",
-"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
-"sid":"sncf"
-},
-{
-"id":"sncf-5356a774be",
-"cat":"transports",
-"lieu":"Armentières",
-"dep":"59",
-"lat":50.6925,
-"lon":2.8787,
-"titre":"TER HDF : Équipement en gare de Armentières : hors-service",
-"detail":"Gare de Armentières : Le valideur Pass Pass est hors-service. Le dérangement est pris en compte, nous vous remercions de votre compréhension.",
-"niveau":1,
-"heure":"2026-12-19T07:17:00Z",
 "source":"SNCF (GTFS-RT)",
 "lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
 "sid":"sncf"
