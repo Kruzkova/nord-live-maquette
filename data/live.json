@@ -1,5 +1,5 @@
 {
-"generated_at":"2026-12-30T17:38:48Z",
+"generated_at":"2026-12-30T22:56:39Z",
 "zone":"Nord (59) et Pas-de-Calais (62)",
 "vigilance":{
 "maj":"2026-12-30T15:00:07Z",
@@ -59,6 +59,18 @@
 "niveau":2,
 "lieu":"Flers-en-Escrebieux",
 "dir":"De Aix-Noulette (A26) vers Douchy-les-Mines (A2)"
+},
+{
+"type":"Travaux",
+"niveau":2,
+"lieu":"Villeneuve-d'Ascq",
+"dir":"De Belgique - Kortrijk vers Lille"
+},
+{
+"type":"Accident",
+"niveau":3,
+"lieu":"Calais",
+"dir":"De Paris vers Belgique - Oostende"
 }
 ],
 "A21":[
@@ -69,12 +81,12 @@
 "dir":"De Aix-Noulette (A26) vers Douchy-les-Mines (A2)"
 }
 ],
-"A16":[
+"A22":[
 {
-"type":"Accident",
-"niveau":3,
-"lieu":"Saint-Inglevert",
-"dir":"De Belgique - Oostende vers Paris"
+"type":"Travaux",
+"niveau":2,
+"lieu":"Villeneuve-d'Ascq",
+"dir":"De Belgique - Kortrijk vers Lille"
 }
 ]
 },
@@ -88,7 +100,8 @@
 "cats":[
 "meteo"
 ],
-"statut":"ok",
+"erreur":"HTTPError: HTTP Error 429: Too Many Requests",
+"statut":"cache",
 "items":10
 },
 {
@@ -112,7 +125,7 @@
 "cats":[
 "officiel"
 ],
-"erreur":"KeyError: 'lbentcru'",
+"erreur":"URLError: <urlopen error timed out>",
 "statut":"cache",
 "items":1
 },
@@ -138,7 +151,7 @@
 "trafic"
 ],
 "statut":"ok",
-"items":3
+"items":5
 },
 {
 "id":"ilevia",
@@ -150,7 +163,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":4
+"items":5
 },
 {
 "id":"vlille",
@@ -174,7 +187,7 @@
 "transports"
 ],
 "statut":"ok",
-"items":29
+"items":30
 },
 {
 "id":"openagenda",
@@ -198,7 +211,7 @@
 "sport"
 ],
 "statut":"ok",
-"items":1
+"items":2
 },
 {
 "id":"f3-sport",
@@ -222,7 +235,7 @@
 "faits"
 ],
 "statut":"ok",
-"items":4
+"items":3
 },
 {
 "id":"f3-faits",
@@ -258,6 +271,111 @@
 }
 ],
 "items":[
+{
+"id":"oa-79767878",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63689,
+"lon":3.06475,
+"titre":"Exposition - République de Bérangère Fromont",
+"detail":"18 septembre 2026 - 16 janvier 2027 · Théâtre du Nord, Lille",
+"niveau":1,
+"heure":"2026-12-31T11:30:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/planlibre/events/exposition-republique-de-berangere-fromont",
+"sid":"openagenda"
+},
+{
+"id":"oa-90234089",
+"cat":"sorties",
+"lieu":"Loos",
+"dep":"59",
+"lat":50.60066,
+"lon":3.03764,
+"titre":"Don du sang — Maison du don, Loos",
+"detail":"1 décembre 2026 - 26 février 2027 · Maison du don, Loos",
+"niveau":1,
+"heure":"2026-12-31T11:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-maison-du-don-loos",
+"sid":"openagenda"
+},
+{
+"id":"oa-34927599",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63655,
+"lon":3.07424,
+"titre":"Visites guidées publiques",
+"detail":"21 octobre 2026 - 3 janvier 2027 · Le Tripostal, Lille",
+"niveau":1,
+"heure":"2026-12-31T10:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/planlibre/events/visites-guidees-publiques",
+"sid":"openagenda"
+},
+{
+"id":"oa-13604046",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63655,
+"lon":3.07424,
+"titre":"Éclats du rire !",
+"detail":"9 octobre 2026 - 3 janvier 2027 · Le Tripostal, Lille",
+"niveau":1,
+"heure":"2026-12-31T10:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/planlibre/events/eclats-du-rire",
+"sid":"openagenda"
+},
+{
+"id":"oa-54833566",
+"cat":"sorties",
+"lieu":"Dunkerque",
+"dep":"59",
+"lat":51.03424,
+"lon":2.37179,
+"titre":"Don du sang — Maison du don, Dunkerque",
+"detail":"1 décembre 2026 - 27 février 2027 · Maison du don, Dunkerque",
+"niveau":1,
+"heure":"2026-12-31T10:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-maison-du-don-dunkerque",
+"sid":"openagenda"
+},
+{
+"id":"oa-54233729",
+"cat":"sorties",
+"lieu":"Cysoing",
+"dep":"59",
+"lat":50.56224,
+"lon":3.21081,
+"titre":"La Nuit des Jouets",
+"detail":"30 et 31 décembre · Théâtre Mariska, Cysoing",
+"niveau":1,
+"heure":"2026-12-31T09:30:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/mariska/events/la-nuit-des-jouets",
+"sid":"openagenda"
+},
+{
+"id":"oa-49343965",
+"cat":"sorties",
+"lieu":"CROIX",
+"dep":"59",
+"lat":50.67623,
+"lon":3.15061,
+"titre":"Conte d'Hiver",
+"detail":"30 et 31 décembre · Salle Debussy Croix, CROIX",
+"niveau":1,
+"heure":"2026-12-31T09:30:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/mariska/events/conte-dhiver-449827",
+"sid":"openagenda"
+},
 {
 "id":"oa-80133941",
 "cat":"sorties",
@@ -379,6 +497,21 @@
 "sid":"openagenda"
 },
 {
+"id":"oa-22652921",
+"cat":"sorties",
+"lieu":"Villeneuve-d'Ascq",
+"dep":"59",
+"lat":50.63758,
+"lon":3.14859,
+"titre":"Jessy Razafimandimby",
+"detail":"13 juin 2026 - 10 janvier 2027 · LaM, Villeneuve-d'Ascq",
+"niveau":1,
+"heure":"2026-12-31T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/agenda-culturel-de-villeneuve-dascq/events/jessy-razafimandimby-5467363",
+"sid":"openagenda"
+},
+{
 "id":"oa-83199525",
 "cat":"sorties",
 "lieu":"Lille",
@@ -391,6 +524,81 @@
 "heure":"2026-12-31T09:00:00Z",
 "source":"OpenAgenda",
 "lien":"https://openagenda.com/planlibre/events/la-maison-natale-aux-couleurs-de-noel-3639494",
+"sid":"openagenda"
+},
+{
+"id":"oa-72892611",
+"cat":"sorties",
+"lieu":"Villeneuve-d'Ascq",
+"dep":"59",
+"lat":50.63758,
+"lon":3.14859,
+"titre":"Singulières : artistes, autodidactes, affranchies",
+"detail":"3 octobre 2026 - 14 février 2027 · LaM, Villeneuve-d'Ascq",
+"niveau":1,
+"heure":"2026-12-31T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/region-hauts-de-france/events/singulieres-artistes-autodidactes-affranchies-9229910",
+"sid":"openagenda"
+},
+{
+"id":"oa-51515447",
+"cat":"sorties",
+"lieu":"Arras",
+"dep":"62",
+"lat":50.29685,
+"lon":2.75427,
+"titre":"Don du sang — Maison du don, Arras",
+"detail":"1 décembre 2026 - 27 février 2027 · Maison du don, Arras",
+"niveau":1,
+"heure":"2026-12-31T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-maison-du-don-arras",
+"sid":"openagenda"
+},
+{
+"id":"oa-64998694",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63046,
+"lon":3.06281,
+"titre":"Sheila Hicks - Au-delà",
+"detail":"9 octobre 2026 - 8 mars 2027 · Palais des beaux arts, Lille",
+"niveau":1,
+"heure":"2026-12-31T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/planlibre/events/sheila-hicks-au-dela",
+"sid":"openagenda"
+},
+{
+"id":"oa-37391248",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63242,
+"lon":3.06599,
+"titre":"Collection photographique Pecqueur",
+"detail":"19 septembre 2026 - 20 mars 2027 · Médiathèque Jean Lévy, Lille",
+"niveau":1,
+"heure":"2026-12-31T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/planlibre/events/collection-photographique-pecqueur",
+"sid":"openagenda"
+},
+{
+"id":"oa-35986682",
+"cat":"sorties",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.63046,
+"lon":3.06281,
+"titre":"Voyage à l'Anglaise\nWilliam Turner et les artistes du « Grand Tour »",
+"detail":"20 novembre 2026 - 22 mars 2027 · Palais des beaux arts, Lille",
+"niveau":1,
+"heure":"2026-12-31T09:00:00Z",
+"source":"OpenAgenda",
+"lien":"https://openagenda.com/planlibre/events/voyage-a-langlaise-william-turner-et-les-artistes-du-grand-tour",
 "sid":"openagenda"
 },
 {
@@ -514,46 +722,16 @@
 "sid":"openagenda"
 },
 {
-"id":"oa-71381030",
-"cat":"sorties",
-"lieu":"LILLE",
-"dep":"59",
-"lat":50.6304,
-"lon":3.05673,
-"titre":"Benjamin Ghislain - Brain Damage",
-"detail":"Mercredi 30 décembre, 21h00 · Le Spotlight, LILLE",
-"niveau":1,
-"heure":"2026-12-30T20:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/fnac-spectacles/events/benjamin-ghislain-brain-damage",
-"sid":"openagenda"
-},
-{
-"id":"oa-93543007",
-"cat":"sorties",
-"lieu":"LILLE",
-"dep":"59",
-"lat":50.6304,
-"lon":3.05673,
-"titre":"Guillux - Jamais Moi",
-"detail":"Mercredi 30 décembre, 19h00 · Le Spotlight, LILLE",
-"niveau":1,
-"heure":"2026-12-30T18:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/fnac-spectacles/events/guillux-jamais-moi-8587311",
-"sid":"openagenda"
-},
-{
 "id":"vl-synthese",
 "cat":"transports",
 "lieu":"Métropole lilloise",
 "dep":"59",
 "lat":50.6311,
 "lon":3.0468,
-"titre":"V'Lille : 2184 vélos disponibles dans 265 stations, 2 stations vides",
-"detail":"270 stations actives, 265 en service, 5 hors service ou en maintenance, 2 sans vélo disponible.",
+"titre":"V'Lille : 2233 vélos disponibles dans 263 stations, 4 stations vides",
+"detail":"270 stations actives, 263 en service, 5 hors service ou en maintenance, 4 sans vélo disponible.",
 "niveau":1,
-"heure":"2026-12-30T17:37:09Z",
+"heure":"2026-12-30T22:59:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -568,7 +746,7 @@
 "titre":"Station V'Lille « Centre Nautique » en maintenance",
 "detail":"Place de l'Abreuvoir, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-30T17:37:09Z",
+"heure":"2026-12-30T22:59:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
@@ -583,10 +761,150 @@
 "titre":"Station V'Lille « Mairie De Quartier Ouest » en maintenance",
 "detail":"182 Rue de l'Épeule, Roubaix. État : en maintenance.",
 "niveau":1,
-"heure":"2026-12-30T17:37:09Z",
+"heure":"2026-12-30T22:59:08Z",
 "source":"V'Lille (dataMEL)",
 "lien":"https://www.ilevia.fr/fr/vlille",
 "sid":"vlille"
+},
+{
+"id":"bf-261230-002240-1",
+"cat":"trafic",
+"lieu":"Calais",
+"dep":"62",
+"lat":50.9378,
+"lon":1.84135,
+"titre":"Bretelle · Accident · De Paris vers Belgique - Oostende (Calais)",
+"detail":"début : situé 696 m au nord de Guines Cité-Europe-est, fin : situé 1383 m au sud de Calais Saint-Pierre · De Paris vers Belgique - Oostende · Hors voie de circulation",
+"niveau":3,
+"heure":"2026-12-30T22:05:54Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"Bretelle",
+"sid":"bison-fute"
+},
+{
+"id":"bf-261230-002169-1",
+"cat":"trafic",
+"lieu":"Villeneuve-d'Ascq",
+"dep":"59",
+"lat":50.65363,
+"lon":3.12989,
+"titre":"Bretelle · Travaux · De Belgique - Kortrijk vers Lille (Villeneuve-d'Ascq)",
+"detail":"début : situé 901 m au sud de Mons-en-Barœul Lille, fin : situé 72 m au nord de Le Sart · De Belgique - Kortrijk vers Lille",
+"niveau":2,
+"heure":"2026-12-30T20:41:46Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"Bretelle",
+"sid":"bison-fute"
+},
+{
+"id":"bf-261230-002169-2",
+"cat":"trafic",
+"lieu":"Villeneuve-d'Ascq",
+"dep":"59",
+"lat":50.65378,
+"lon":3.13108,
+"titre":"A22 · Travaux · De Belgique - Kortrijk vers Lille (Villeneuve-d'Ascq)",
+"detail":"début : situé 753 m au sud de Wasquehal, fin : situé 1588 m au nord de Courbe-de-Babylone · De Belgique - Kortrijk vers Lille",
+"niveau":2,
+"heure":"2026-12-30T20:41:46Z",
+"source":"Bison Futé / DIR Nord",
+"lien":"https://www.bison-fute.gouv.fr/",
+"route":"A22",
+"sid":"bison-fute"
+},
+{
+"id":"il-448f21b18b",
+"cat":"transports",
+"lieu":"Tourcoing",
+"dep":"59",
+"lat":50.721,
+"lon":3.1577,
+"titre":"Ilévia Ligne L4 : Actuellement, en raison d'un accident, votre ligne est déviée : ► Dans les deux sens de circulation, les arrêts Rue de…",
+"detail":"Actuellement, en raison d'un accident, votre ligne est déviée : ► Dans les deux sens de circulation, les arrêts Rue de Tourcoing, Fosse aux Chênes et Émile Moreau ne sont pas desservis. Vous pouvez vous reporter aux arrêts Guinguette et Collège.",
+"niveau":1,
+"heure":"2026-12-30T20:12:45Z",
+"source":"Ilévia (dataMEL)",
+"lien":"https://www.ilevia.fr/fr/infos-trafic",
+"ligne":"Ligne L4",
+"sid":"ilevia"
+},
+{
+"id":"ici-sport-56864b4079",
+"cat":"sport",
+"lieu":"Boulogne-sur-Mer",
+"dep":"62",
+"lat":50.7303,
+"lon":1.6062,
+"titre":"\"2026 m'aura mise à rude épreuve\" : la cycliste nordiste Victoire Berteau victime d'une fracture de la clavicule",
+"detail":"",
+"niveau":1,
+"heure":"2026-12-30T19:05:16Z",
+"source":"ICI Nord",
+"lien":"https://www.ici.fr/hauts-de-france/pas-de-calais-62/boulogne-sur-mer/2026-m-aura-mise-a-rude-epreuve-la-cycliste-nordiste-victoire-berteau-victime-d-une-fracture-de-la-clavicule-6506005",
+"media":true,
+"sid":"ici-sport"
+},
+{
+"id":"sncf-801a036e3c",
+"cat":"transports",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"TER HDF : Tempête Eric du 1er Janvier 2027",
+"detail":"Le trafic TER Hauts-de-France sera interrompu sur votre ligne le vendredi 1er janvier en raison du passage de la tempête Eric. Retrouvez vos horaires la veille dès 17h00 sur le site TER Hauts-de-France, SNCF Connect ou toute autre application de mobilité.",
+"niveau":2,
+"heure":"2026-12-30T18:44:00Z",
+"source":"SNCF (GTFS-RT)",
+"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
+"sid":"sncf"
+},
+{
+"id":"sncf-c483a970dc",
+"cat":"transports",
+"lieu":"Douai",
+"dep":"59",
+"lat":50.3785,
+"lon":3.1004,
+"titre":"TER HDF : Tempête Eric du 1er Janvier 2027",
+"detail":"Le vendredi 1er janvier, en raison du passage de la tempête Eric, le trafic TER Hauts-de-France sera totalement interrompu sur l'étoile de St-Pol, les axes Cambrai-Douai, Amiens-Compiègne, Paris-Laon, Paris-Beauvais, Amiens-Abancourt-Rouen, Paris-St Quentin et sur Creil-Beauvais-Le Tréport. Nous vous invitons à reporter votre voyage sur ces axes. Reprise progressive du trafic à partir de midi le samedi 2 janvier. Avant de vous rendre en gare, nous vous invitons à vérifier la circulation de vos…",
+"niveau":2,
+"heure":"2026-12-30T18:44:00Z",
+"source":"SNCF (GTFS-RT)",
+"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
+"sid":"sncf"
+},
+{
+"id":"sncf-c4175ddc28",
+"cat":"transports",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"TER HDF : Tempête ERIC",
+"detail":"Le trafic TER Hauts-de-France sera interrompu sur votre ligne le vendredi 1er janvier en raison de la tempête Eric. Retrouvez vos horaires la veille dès 17h00 sur le site TER Hauts-de-France, SNCF Connect ou toute autre application de mobilité.",
+"niveau":2,
+"heure":"2026-12-30T17:44:00Z",
+"source":"SNCF (GTFS-RT)",
+"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
+"sid":"sncf"
+},
+{
+"id":"sncf-8c2a5b4233",
+"cat":"transports",
+"lieu":"Lille",
+"dep":"59",
+"lat":50.6311,
+"lon":3.0468,
+"titre":"TER HDF : Tempête ERIC",
+"detail":"Le trafic TER Hauts-de-France sera interrompu sur votre ligne le vendredi 1er janvier en raison de la tempête Eric. Retrouvez vos horaires la veille dès 17h00 sur le site TER Hauts-de-France, SNCF Connect ou toute autre application de mobilité.",
+"niveau":2,
+"heure":"2026-12-30T17:44:00Z",
+"source":"SNCF (GTFS-RT)",
+"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
+"sid":"sncf"
 },
 {
 "id":"om-lille",
@@ -737,52 +1055,6 @@
 "source":"Open-Meteo",
 "lien":"https://open-meteo.com/en/docs#latitude=50.3785&longitude=3.1004",
 "sid":"open-meteo"
-},
-{
-"id":"bf-261230-001690-1",
-"cat":"trafic",
-"lieu":"Saint-Inglevert",
-"dep":"62",
-"lat":50.88282,
-"lon":1.75155,
-"titre":"A16 · Accident · De Belgique - Oostende vers Paris (Saint-Inglevert)",
-"detail":"situé 868 m au nord de Saint-Inglevert - Cap-Gris-Nez · De Belgique - Oostende vers Paris",
-"niveau":3,
-"heure":"2026-12-30T17:02:49Z",
-"source":"Bison Futé / DIR Nord",
-"lien":"https://www.bison-fute.gouv.fr/",
-"route":"A16",
-"sid":"bison-fute"
-},
-{
-"id":"sncf-c4175ddc28",
-"cat":"transports",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.6311,
-"lon":3.0468,
-"titre":"TER HDF : Tempête ERIC",
-"detail":"Le trafic TER Hauts-de-France sera interrompu sur votre ligne le vendredi 1er janvier en raison de la tempête Eric. Retrouvez vos horaires la veille dès 17h00 sur le site TER Hauts-de-France, SNCF Connect ou toute autre application de mobilité.",
-"niveau":2,
-"heure":"2026-12-30T16:57:00Z",
-"source":"SNCF (GTFS-RT)",
-"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
-"sid":"sncf"
-},
-{
-"id":"sncf-8c2a5b4233",
-"cat":"transports",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.6311,
-"lon":3.0468,
-"titre":"TER HDF : Tempête ERIC",
-"detail":"Le trafic TER Hauts-de-France sera interrompu sur votre ligne le vendredi 1er janvier en raison de la tempête Eric. Retrouvez vos horaires la veille dès 17h00 sur le site TER Hauts-de-France, SNCF Connect ou toute autre application de mobilité.",
-"niveau":2,
-"heure":"2026-12-30T16:57:00Z",
-"source":"SNCF (GTFS-RT)",
-"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
-"sid":"sncf"
 },
 {
 "id":"sncf-97a1e19053",
@@ -982,51 +1254,6 @@
 "sid":"sncf"
 },
 {
-"id":"oa-4834635",
-"cat":"sorties",
-"lieu":"Beuvry",
-"dep":"62",
-"lat":50.52237,
-"lon":2.6809,
-"titre":"Don du sang — Salle Bérégovoy, Beuvry",
-"detail":"Mercredi 30 décembre, 15h00 · Salle Bérégovoy, Beuvry",
-"niveau":1,
-"heure":"2026-12-30T14:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-salle-beregovoy-beuvry-6604284",
-"sid":"openagenda"
-},
-{
-"id":"oa-37785258",
-"cat":"sorties",
-"lieu":"Biache Saint Vaast",
-"dep":"62",
-"lat":50.31383,
-"lon":2.93505,
-"titre":"Don du sang — Salle Jean Moulin, Biache Saint Vaast",
-"detail":"Mercredi 30 décembre, 15h00 · Salle Jean Moulin, Biache Saint Vaast",
-"niveau":1,
-"heure":"2026-12-30T14:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-maison-des-societes-biache-saint-vaast",
-"sid":"openagenda"
-},
-{
-"id":"oa-81102440",
-"cat":"sorties",
-"lieu":"Berthen",
-"dep":"59",
-"lat":50.7782,
-"lon":2.68043,
-"titre":"Don du sang — Centre d'accueil, Berthen",
-"detail":"Mercredi 30 décembre, 15h00 · Centre d'accueil, Berthen",
-"niveau":1,
-"heure":"2026-12-30T14:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-centre-daccueil-berthen",
-"sid":"openagenda"
-},
-{
 "id":"sncf-d387b15ab8",
 "cat":"transports",
 "lieu":"Lille",
@@ -1072,36 +1299,6 @@
 "sid":"sncf"
 },
 {
-"id":"oa-2492199",
-"cat":"sorties",
-"lieu":"La Madeleine",
-"dep":"59",
-"lat":50.65517,
-"lon":3.07483,
-"titre":"Don du sang — Espace Malraux, La Madeleine",
-"detail":"Mercredi 30 décembre, 10h30, 14h30 · Espace Malraux, La Madeleine",
-"niveau":1,
-"heure":"2026-12-30T13:30:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-salle-moulin-la-madeleine-1330058",
-"sid":"openagenda"
-},
-{
-"id":"oa-49582087",
-"cat":"sorties",
-"lieu":"Cuincy",
-"dep":"59",
-"lat":50.38629,
-"lon":3.02982,
-"titre":"Don du sang — Espace Marc Mercier, Cuincy",
-"detail":"Mercredi 30 décembre, 11h00, 14h30 · Espace Marc Mercier, Cuincy",
-"niveau":1,
-"heure":"2026-12-30T13:30:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/collectes-de-don-du-sang/events/don-du-sang-espace-marc-mercier-cuincy-1306479",
-"sid":"openagenda"
-},
-{
 "id":"atmo-59350",
 "cat":"meteo",
 "lieu":"Lille",
@@ -1109,7 +1306,7 @@
 "lat":50.63186,
 "lon":3.04699,
 "titre":"Qualité de l'air à Lille : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1124,7 +1321,7 @@
 "lat":51.03012,
 "lon":2.33668,
 "titre":"Qualité de l'air à Dunkerque : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1139,7 +1336,7 @@
 "lat":50.29002,
 "lon":2.76606,
 "titre":"Qualité de l'air à Arras : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1154,7 +1351,7 @@
 "lat":50.95059,
 "lon":1.87525,
 "titre":"Qualité de l'air à Calais : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1169,7 +1366,7 @@
 "lat":50.43765,
 "lon":2.82124,
 "titre":"Qualité de l'air à Lens : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1184,7 +1381,7 @@
 "lat":50.35911,
 "lon":3.51617,
 "titre":"Qualité de l'air à Valenciennes : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1199,7 +1396,7 @@
 "lat":50.72678,
 "lon":1.60613,
 "titre":"Qualité de l'air à Boulogne-sur-Mer : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
@@ -1214,57 +1411,12 @@
 "lat":50.38177,
 "lon":3.09084,
 "titre":"Qualité de l'air à Douai : moyen (indice 2/6)",
-"detail":"Indice ATMO du jour : Moyen (2/6). Prévision pour demain : moyen.",
+"detail":"Indice ATMO du jour : Moyen (2/6).",
 "niveau":1,
 "heure":"2026-12-30T13:10:12Z",
 "source":"Atmo Hauts-de-France",
 "lien":"https://www.atmo-hdf.fr/",
 "sid":"atmo"
-},
-{
-"id":"oa-559793",
-"cat":"sorties",
-"lieu":"Roubaix",
-"dep":"59",
-"lat":50.6911,
-"lon":3.18927,
-"titre":"La Condition Publique",
-"detail":"21 janvier - 31 décembre · La Condition Publique - Roubaix, Roubaix",
-"niveau":1,
-"heure":"2026-12-30T13:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/eurometropolis-lille-kortrijk-tournai/events/la-condition-publique-3139704",
-"sid":"openagenda"
-},
-{
-"id":"oa-45470559",
-"cat":"sorties",
-"lieu":"Tourcoing",
-"dep":"59",
-"lat":50.7004,
-"lon":3.15516,
-"titre":"Exposition Panorama 28 - Invisibles ?",
-"detail":"11 septembre 2026 - 3 janvier 2027 · Le Fresnoy - Studio national des arts contemporains, Tourcoing",
-"niveau":1,
-"heure":"2026-12-30T13:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/planlibre/events/tentoonstelling-panorama-28-onzichtbaren",
-"sid":"openagenda"
-},
-{
-"id":"oa-79767878",
-"cat":"sorties",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.63689,
-"lon":3.06475,
-"titre":"Exposition - République de Bérangère Fromont",
-"detail":"18 septembre 2026 - 16 janvier 2027 · Théâtre du Nord, Lille",
-"niveau":1,
-"heure":"2026-12-30T11:30:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/planlibre/events/exposition-republique-de-berangere-fromont",
-"sid":"openagenda"
 },
 {
 "id":"ici-faits-2636dda8be",
@@ -1281,66 +1433,6 @@
 "lien":"https://www.ici.fr/hauts-de-france/pas-de-calais-62/pernes/accident-mortel-a-pernes-l-auteur-presume-s-est-rendu-a-la-gendarmerie-et-sera-juge-le-5-fevrier-1452606",
 "media":true,
 "sid":"ici-faits"
-},
-{
-"id":"oa-13604046",
-"cat":"sorties",
-"lieu":"Lille",
-"dep":"59",
-"lat":50.63655,
-"lon":3.07424,
-"titre":"Éclats du rire !",
-"detail":"9 octobre 2026 - 3 janvier 2027 · Le Tripostal, Lille",
-"niveau":1,
-"heure":"2026-12-30T10:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/planlibre/events/eclats-du-rire",
-"sid":"openagenda"
-},
-{
-"id":"oa-22652921",
-"cat":"sorties",
-"lieu":"Villeneuve-d'Ascq",
-"dep":"59",
-"lat":50.63758,
-"lon":3.14859,
-"titre":"Jessy Razafimandimby",
-"detail":"13 juin 2026 - 10 janvier 2027 · LaM, Villeneuve-d'Ascq",
-"niveau":1,
-"heure":"2026-12-30T09:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/agenda-culturel-de-villeneuve-dascq/events/jessy-razafimandimby-5467363",
-"sid":"openagenda"
-},
-{
-"id":"oa-72892611",
-"cat":"sorties",
-"lieu":"Villeneuve-d'Ascq",
-"dep":"59",
-"lat":50.63758,
-"lon":3.14859,
-"titre":"Singulières : artistes, autodidactes, affranchies",
-"detail":"3 octobre 2026 - 14 février 2027 · LaM, Villeneuve-d'Ascq",
-"niveau":1,
-"heure":"2026-12-30T09:00:00Z",
-"source":"OpenAgenda",
-"lien":"https://openagenda.com/region-hauts-de-france/events/singulieres-artistes-autodidactes-affranchies-9229910",
-"sid":"openagenda"
-},
-{
-"id":"sncf-ca70ada541",
-"cat":"transports",
-"lieu":"Aulnoye-Aymeries",
-"dep":"59",
-"lat":50.2036,
-"lon":3.8312,
-"titre":"TER HDF : Aulnoye-Aymeries : le guichet de la gare est fermé à la vente le mercredi 30 décembre. Votre titre de transport est disponible à…",
-"detail":"Aulnoye-Aymeries : le guichet de la gare est fermé à la vente le mercredi 30 décembre. Votre titre de transport est disponible à l'achat en avance sur le site TER Hauts de France ou sur vos canaux de distribution habituels.",
-"niveau":1,
-"heure":"2026-12-30T08:34:00Z",
-"source":"SNCF (GTFS-RT)",
-"lien":"https://www.ter.sncf.com/hauts-de-france/se-deplacer/info-trafic",
-"sid":"sncf"
 },
 {
 "id":"ici-sport-335d19d9a6",
@@ -1560,22 +1652,6 @@
 "heure":"2026-12-29T13:27:48Z",
 "source":"ICI Nord",
 "lien":"https://www.ici.fr/hauts-de-france/nord-59/villereau/un-accident-de-la-route-fait-un-mort-a-villereau-la-route-departementale-932-est-coupee-dans-le-secteur-7140776",
-"media":true,
-"sid":"ici-faits"
-},
-{
-"id":"ici-faits-0b45f8e7cd",
-"cat":"faits",
-"lieu":"Faumont",
-"dep":"59",
-"lat":50.4503,
-"lon":3.1335,
-"titre":"Faumont : la maire révoltée après une tentative d'incendie de la salle des fêtes",
-"detail":"",
-"niveau":1,
-"heure":"2026-12-28T17:40:13Z",
-"source":"ICI Nord",
-"lien":"https://www.ici.fr/hauts-de-france/nord-59/faumont/faumont-la-maire-revoltee-apres-une-tentative-d-incendie-de-la-salle-des-fetes-7166470",
 "media":true,
 "sid":"ici-faits"
 },
